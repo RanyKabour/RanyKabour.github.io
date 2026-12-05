@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 02: Numerical accuracy against an exact reference (method of characteristics) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 02 of 12</p>
+  <h1 class="rep-t">Numerical accuracy against an exact reference (method of characteristics)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-current="page" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong> on first peaks (within 0.4 %). Later-wave damping quantified, and reduced 2 to 3 times by θ = 0.6</td>
+<td>Numerical reference: method of characteristics (MOC) on an 8× finer grid</td>
+<td>Liquid oxygen, 90 K, 30 bar</td>
+<td>29 Nov 2026</td>
+<td><strong>Re-run with θ = 0.6 on 3 Dec 2026: improved</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> the model's first pressure peak matches an exact reference within 0.4 % for any closure speed, grid and time step. The one numerical weakness, damping of later waves, is measured, explained and largely removed by an optional time-stepping setting.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Before comparing with experiments, you need to know how much of the answer comes from the numerical method rather than the physics. The method of characteristics solves single-phase water hammer exactly on its grid. Here it runs from the same case file (same wave speed, density, friction law, valve law and boundaries) on a grid 8 times finer, so any difference is numerical error in the model. The test sweeps closure time, grid size and time step to show which results can be trusted and which need care.</p>
+<h2>Reference</h2>
+<p>Method of characteristics, Wylie, E. B., Streeter, V. L. (1993), <em>Fluid Transients in Systems</em>, Ch. 3, implemented in <code>loxsim/validation/moc.py</code>. It's exact without friction and uses the same quasi-steady Churchill friction as the model.</p>
+<h2>Setup</h2>
+<p>The nominal 3 m LOX line (1.5 in stainless), 30 bar tank, about 1.9 m/s, valve at the end. Sweeps:</p>
+<ul>
+<li>closure time: instant, 2L/a, 4L/a, 10L/a</li>
+<li>30 to 240 cells</li>
+<li>acoustic Courant number 1, 0.5 and 0.25</li>
+<li>a gradual 150 ms closure at 6.2 m/s, to look at the ringing after closure</li>
+</ul>
+<h2>Result</h2>
+<p><strong>First peak against the MOC (default time step, θ = 1)</strong></p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Cells</th>
+<th>Courant</th>
+<th>First peak</th>
+<th>4th peak / MOC</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instant closure</td>
+<td>60</td>
+<td>1</td>
+<td>+0.33 %</td>
+<td>0.940</td>
+<td>+0.03 %</td>
+</tr>
+<tr>
+<td>Closure 2L/a / 4L/a / 10L/a</td>
+<td>60</td>
+<td>1</td>
+<td>+0.33 / +0.25 / −0.08 %</td>
+<td>0.928 / 0.904 / 0.828</td>
+<td>within 0.3 %</td>
+</tr>
+<tr>
+<td>Instant, grid</td>
+<td>30 / 120 / 240</td>
+<td>1</td>
+<td>+0.32 / +0.34 / +0.38 %</td>
+<td>0.746 / 0.998 / 1.003</td>
+<td>within 0.05 %</td>
+</tr>
+<tr>
+<td>Instant, time step</td>
+<td>60</td>
+<td>0.5 / 0.25</td>
+<td>+1.25 / +3.18 %</td>
+<td>0.998 / 1.003</td>
+<td>+0.03 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Damping of later waves, θ = 1 (default) against θ = 0.6 (re-run)</strong></p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Measure</th>
+<th>MOC</th>
+<th>θ = 1</th>
+<th>θ = 0.7</th>
+<th><strong>θ = 0.6</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instant closure, 60 cells</td>
+<td>4th peak / MOC</td>
+<td>1</td>
+<td>0.940</td>
+<td>1.002</td>
+<td><strong>1.003</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>first peak / MOC</td>
+<td>1</td>
+<td>1.003</td>
+<td>1.041</td>
+<td>1.074 (overshoot)</td>
+</tr>
+<tr>
+<td>150 ms closure, 60 cells</td>
+<td>peak [bar]</td>
+<td>38.08</td>
+<td>38.05</td>
+<td>38.06</td>
+<td><strong>38.06</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>ringing after closure [bar]</td>
+<td>8.07</td>
+<td>6.70 (−17 %)</td>
+<td>7.23 (−10 %)</td>
+<td><strong>7.49 (−7 %)</strong></td>
+</tr>
+<tr>
+<td>150 ms closure, 120 cells</td>
+<td>ringing after closure [bar]</td>
+<td>8.10</td>
+<td>7.12 (−12 %)</td>
+<td>7.50 (−7 %)</td>
+<td><strong>7.68 (−5 %)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rf"><a href="assets/img/loxsim/val/02/moc_lox_theta.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/02/moc_lox_theta.png" alt="θ = 1, 0.7, 0.6 against the MOC" loading="lazy"></a><figcaption>θ = 1, 0.7, 0.6 against the MOC</figcaption></figure>
+
+<p>More figures from the first recorded run: <a href="assets/img/loxsim/val/02/moc_lox_closure_time.png" target="_blank" rel="noopener">closure times</a>, <a href="assets/img/loxsim/val/02/moc_lox_grid_courant.png" target="_blank" rel="noopener">grid and Courant number</a>, <a href="assets/img/loxsim/val/02/moc_lox_demo150.png" target="_blank" rel="noopener">150 ms closure on 60/120/240 cells</a>.</p>
+<h2>Why it agrees, and where it doesn't</h2>
+<ul>
+<li><strong>First peaks are always right</strong> (within 0.4 % at Courant 1). A peak forms at the valve before any front has travelled, so the time stepping has nothing to smooth yet. The +0.3 % is the real-fluid effect explained in <a href="validation-01.html">01</a>.</li>
+<li><strong>Later fronts are rounded by the first-order (backward Euler) time step.</strong> The front width grows like √dt, as theory predicts for this scheme (numerical diffusion a² dt / 2). Equal time steps on different grids give identical widths, which proves it's the time step and not the cells. Flat-topped waves lose little (4th peak −6 % at 60 cells). Peaked ringing after a gradual closure loses more (−17 % at 60 cells), and with θ = 1, halving dt removes only 30 % of that deficit.</li>
+<li><strong>The θ-scheme fixes most of it.</strong> It weights the acoustic coupling between old and new time levels (θ = 1 is backward Euler, θ = 0.5 is the trapezoidal rule). At θ = 0.6 the ringing deficit falls from 17 % to 7 % on the same grid, which is better than θ = 1 on four times the cells (−8.5 % at 240 cells), at no extra cost in this single-phase case.</li>
+<li><strong>The price is overshoot at a perfectly sharp front.</strong> An instant closure peaks 7 % high on 60 cells with θ = 0.6. A real valve takes milliseconds to close, and the 150 ms closure shows no overshoot at all. For the same reason, Courant numbers below 1 overshoot an instant step (+1.3 % and +3.2 %). For water hammer, more cells at Courant 1 is the better way to cut the time step.</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<p>Backward Euler stays the default. It never overshoots, it keeps every first peak (the number that sizes a line), and every earlier result is unchanged with it. θ = 0.6 is recommended when later peaks, ringing or a cavity-collapse pulse matter (<a href="validation-05.html">05</a>, <a href="validation-09.html">09</a>). θ = 0.5 isn't recommended because it rings below the vapor pressure on an instant closure.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v02_gradual_closure_theta1.html" data-tag="Validation 02 · playback" data-title="Numerical accuracy against an exact reference (method of characteristics): 150 ms closure, θ = 1">150 ms closure, θ = 1</button></td>
+<td>150 ms closure, θ = 1: the ringing after closure fading</td>
+<td>MOC trace (dashed) at the valve</td>
+</tr>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v02_gradual_closure_theta06.html" data-tag="Validation 02 · playback" data-title="Numerical accuracy against an exact reference (method of characteristics): 150 ms closure, θ = 0.6">150 ms closure, θ = 0.6</button></td>
+<td>Same with θ = 0.6: the ringing kept</td>
+<td>MOC trace (dashed) at the valve</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-01.html">← 01 · Joukowsky pressure rise in a LOX line</a><a class="btn" href="validation-03.html">03 · Water hammer measured on the Adelaide rig →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

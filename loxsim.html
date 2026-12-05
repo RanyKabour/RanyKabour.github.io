@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loxsim – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band" id="page"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a></p>
+  <h2 id="pgT" style="margin-top:10px">loxsim</h2>
+  <div class="sheet"><svg aria-hidden="true"></svg><div class="sheet-in">
+    <div><p class="ph-lead">In preparation</p><p id="pgD" style="margin-top:8px">This page is being written. Until then, the summary is on the portfolio page.</p></div>
+    <div class="tb"><span><b>Project</b>loxsim</span><span><b>Page</b><span id="pgK" style="padding:0;border:0">–</span></span><span><b>Status</b>In preparation</span></div>
+  </div></div>
+  <div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the summary</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+/* Placeholder for the stand-alone loxsim pages: loxsim.html#case-1, #case-2, #validation-01 … #validation-12 */
+const show=()=>{
+  const h=location.hash.slice(1);
+  if(h==='case-1'){location.replace('case-study-1.html');return;}
+  const vm=h.match(/^validation-(\d\d)$/);if(vm){location.replace('validation-'+vm[1]+'.html');return;}let t='loxsim',d='',k='Overview';
+  const c=LOXSIM.cases.find(x=>x.id===h);
+  const v=h.startsWith('validation-')&&LOXSIM.validations.find(x=>'validation-'+x.id===h);
+  if(c){t='Case study '+c.n+(c.status==='done'?': '+c.title:'');k='Case study '+c.n;d=c.status==='done'?'The full design review, with every figure, table and playback, will be on this page.':'The next design study made with loxsim will be published here.';}
+  else if(v){t='Validation '+v.id+': '+v.what;k='Validation '+v.id;d=v.head+'. The full comparison, figures and playback will be on this page.';}
+  document.getElementById('pgT').textContent=t;document.getElementById('pgK').textContent=k;
+  if(d)document.getElementById('pgD').textContent=d;document.title=t+' – Rany Kabour';
+};
+show();addEventListener('hashchange',show);
+}
+</script>
+</body>
+</html>

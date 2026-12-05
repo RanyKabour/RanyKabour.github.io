@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 10: Cavitating venturi: choked flow (NASA nozzle, water) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 10 of 12</p>
+  <h1 class="rep-t">Cavitating venturi: choked flow (NASA nozzle, water)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-current="page" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong> for cold degassed water (the design case). Hot and aerated water are shown as limits</td>
+<td>Experiment, NASA technical memorandum (89 runs)</td>
+<td>Water, 287 to 346 K</td>
+<td>2 Dec 2026</td>
+<td>3 Dec 2026, identical</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> after two coefficients are fitted on one test sweep and then frozen, the model predicts the choked flow of 15 other runs within 4.3 % rms. It also predicts the pressure ratio where choking starts, inside the measured range.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Cavitating venturis are used in rocket feed systems as passive flow controllers. Once the throat cavitates, the flow stops depending on the downstream pressure. The model's venturi component has to reproduce three things: the flow before cavitation, the choked plateau, and where the switch happens. This dataset sweeps the outlet pressure down and up at several inlet pressures and temperatures, so all three can be checked.</p>
+<h2>Reference</h2>
+<p>Stone, J. R., Sekas, N. J. (1968), <em>Water Flow and Cavitation in a Converging-Diverging Boiler-Inlet Nozzle</em>, NASA TM X-1689 (NTRS 19690000962, public domain). Nozzle geometry from Fig. 2. Table II, with 89 runs, was transcribed in full into <code>table2_runs.csv</code>. The <code>SOURCE.md</code> file lists the conventions and the rows where the printed units disagree.</p>
+<h2>Setup</h2>
+<p>Each run is a short 1D case: 50 mm of inlet line, the venturi, and 50 mm of exit tube, with the measured inlet and exit pressures imposed. Two coefficients are fitted once, on the degassed 74 psia exit sweep, and then held for every other run. They are the discharge coefficient C_D = 0.852, taken from the choked plateau, and the pressure recovery η_r = 0.27, taken from the non-cavitating loss of the same sweep. The critical ratio where choking starts isn't fitted. It follows from η_r.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Runs</th>
+<th>Model − measured flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit runs (74 psia exit sweep)</td>
+<td>15</td>
+<td>mean −0.3 %, rms 2.4 %</td>
+</tr>
+<tr>
+<td><strong>Choked, cold degassed, not in the fit</strong></td>
+<td>15</td>
+<td><strong>mean +2.0 %, rms 4.3 %</strong></td>
+</tr>
+<tr>
+<td>Choked, hot degassed (306 to 346 K)</td>
+<td>11</td>
+<td>mean −6.9 %, rms 7.7 %</td>
+</tr>
+<tr>
+<td>Choked, air-saturated</td>
+<td>15</td>
+<td>mean +3.7 %, rms 5.6 %</td>
+</tr>
+<tr>
+<td>Not cavitating, Re &gt; 12 000</td>
+<td>7</td>
+<td>mean +5.7 %, rms 6.4 %</td>
+</tr>
+<tr>
+<td>Not cavitating, Re &lt; 12 000</td>
+<td>24</td>
+<td>mean +6.9 %, rms 10.2 % (worst +30 % at Re 5000)</td>
+</tr>
+<tr>
+<td>Runs with visible cavitation that the model chokes</td>
+<td>37 of 41</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Critical pressure ratio (P_e − p_v)/(P_i − p_v)</th>
+<th>Measured onset</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degassed, exit pressure going down</td>
+<td>0.27 to 0.33</td>
+<td><strong>0.27</strong></td>
+</tr>
+<tr>
+<td>Degassed, exit pressure going up</td>
+<td>0.40 to 0.47 (hysteresis)</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>Air-saturated</td>
+<td>0.37 to 0.58</td>
+<td>0.27</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rf"><a href="assets/img/loxsim/val/10/stone_sekas_venturi.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/10/stone_sekas_venturi.png" alt="Exit sweeps, inlet sweeps, and model against measured" loading="lazy"></a><figcaption>Exit sweeps, inlet sweeps, and model against measured</figcaption></figure>
+
+<h2>Why it agrees, and where it doesn't</h2>
+<ul>
+<li><strong>Cold degassed water is the design case, and the law works there.</strong> Flow rises as the exit pressure falls, stops at the choked value, and the predicted onset ratio falls inside the measured interval without being fitted to it. The largest errors (+4 to +8.5 %) come from one inlet sweep whose measured flow is lower than the fit sweep's even at a higher inlet pressure. That looks like scatter between test days rather than a trend.</li>
+<li><strong>Hot water chokes higher than predicted (−7 %, growing to −11 % at 346 K).</strong> Evaporation cools the cavity below the inlet vapor pressure (thermodynamic suppression), and the law assumes the throat sits at p_v(T_inlet). For a LOX feed at 30 bar, a cavity depressed by 0.5 bar (the level measured in LN2, see <a href="validation-11.html">11</a>) would change the choked flow by less than 1 %. It matters only near the vapor pressure.</li>
+<li><strong>Air-saturated water chokes lower and earlier.</strong> Dissolved air comes out at the throat. The law has no dissolved gas.</li>
+<li><strong>Hysteresis.</strong> Once cavitating, the real nozzle stays choked up to a higher exit pressure. A steady law has one critical ratio, so in a transient a real venturi may stay choked slightly longer than the model says.</li>
+<li><strong>Low Reynolds number.</strong> The loss coefficient rises below Re 12 000, and the model holds it constant. Feed-line venturis run above Re 10⁵.</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<p>The venturi is a 0D component with a choke law, not a resolved cavity. That's the right level for a feed-line transient code: it costs nothing per step and gives the flow to a few percent where the venturi is designed to run. Thermodynamic suppression, dissolved gas and hysteresis are second-order at feed-system pressures. Each would need its own dataset to calibrate, and none exists for LOX.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v10_stone_sekas_run177.html" data-tag="Validation 10 · playback" data-title="Cavitating venturi: choked flow (NASA nozzle, water): Run 177, choked">Run 177, choked</button></td>
+<td>Run 177, choked: the pressure drop across the venturi and the flow held at the choked value</td>
+<td>Measured flow of run 177 (level)</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-09.html">← 09 · Column separation: vapor cavity and collapse pulse (Adelaide rig)</a><a class="btn" href="validation-11.html">11 · Cavitation in an LN2 venturi (a limit of 1D models) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

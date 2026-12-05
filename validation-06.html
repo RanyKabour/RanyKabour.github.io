@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 06: Ransom water faucet (two-phase benchmark) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 06 of 12</p>
+  <h1 class="rep-t">Ransom water faucet (two-phase benchmark)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-current="page" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong> (with the upwind convective term, now the default)</td>
+<td>Analytical, standard two-fluid benchmark</td>
+<td>Water and air</td>
+<td>30 Nov 2026</td>
+<td>3 Dec 2026, identical</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> the model converges to the exact solution of the standard two-phase benchmark. The test also exposed a numerical weakness in the original code, which was then fixed.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>A column of water falls through air in a vertical pipe and speeds up under gravity, so it thins out, and a sharp void front moves down the pipe. The exact solution is known. This is the standard first test of a two-fluid code (it appears in the RELAP5-3D and TRACE manuals) because it checks that the liquid and gas momentum equations separate the phases correctly. No closure models are involved: there's no drag, no friction and no phase change.</p>
+<h2>Reference</h2>
+<p>Ransom, V. H. (1987), "Faucet flow", in <em>Numerical Benchmark Tests</em>, Multiphase Science and Technology Vol. 3, Hewitt, Delhaye &amp; Zuber (eds.), Hemisphere, pp. 465–467. Exact solution: w_l = √(v0² + 2 g x), with α_l w_l = α0 v0 above the front.</p>
+<h2>Setup</h2>
+<p>12 m vertical pipe, 0.1 m bore. Water at α_l = 0.8 enters the top at 10 m/s, with air at 1 bar and the bottom held at 1 bar. No interfacial drag, no wall friction, no phase change (that's the definition of the test). Compared at t = 0.5 s on 24 to 384 cells. The limit is that the L1 error must fall with every refinement and be below 0.01 on 384 cells.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Cells</th>
+<th>L1 error, upwind (default)</th>
+<th>L1 error, central (original)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>0.0256</td>
+<td>0.0238</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0.0180</td>
+<td>0.0274</td>
+</tr>
+<tr>
+<td>96</td>
+<td>0.0124</td>
+<td>0.0552 (oscillates)</td>
+</tr>
+<tr>
+<td>192</td>
+<td>0.0083</td>
+<td>run fails at 0.28 s</td>
+</tr>
+<tr>
+<td>384</td>
+<td><strong>0.0054</strong></td>
+<td>run fails at 0.13 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The observed order is 0.56, as expected for a first-order method on a discontinuity. Mass is conserved to 3e-14 kg.</p>
+<figure class="rf"><a href="assets/img/loxsim/val/06/ransom_faucet.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/06/ransom_faucet.png" alt="Void profile and convergence" loading="lazy"></a><figcaption>Void profile and convergence</figcaption></figure>
+
+<h2>Why it agrees, and what it found</h2>
+<p>The first run failed, and that failure is the most useful result of this test. The original code took the convective acceleration as a central difference over two cells, so a face's momentum didn't see its own velocity. In water hammer that never mattered, because the term is about 1e-5 of the pressure terms. In the faucet it balances gravity, and an odd-even oscillation grew on the void front until the run failed. The fix was the donor-cell (upwind) form used by RELAP5 and TRACE. It's now the default, and it moved earlier single-phase results by at most 1e-5 relative (Joukowsky peak 51.1404 bar against 51.1410 bar).</p>
+<h2>Limits, and why they stay</h2>
+<p>The front is smeared over about 1 m on 384 cells, which is normal for a first-order scheme. A higher-order scheme for void fronts would sharpen it, but void fronts in a feed line are set by physics (cavities, flashing) much more than by advection over meters. The extra complexity and the risk of oscillations aren't worth it for this tool. The faucet tests momentum and phase separation only, and it doesn't exercise the interfacial drag used in bubbly flow.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v06_ransom_faucet.html" data-tag="Validation 06 · playback" data-title="Ransom water faucet (two-phase benchmark): Void front moving down the pipe">Void front moving down the pipe</button></td>
+<td>Color by void fraction: the front moving down the pipe as the column thins</td>
+<td>Exact void profile along the pipe at every time; exact void at 2 m and 4 m</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-05.html">← 05 · Unsteady friction: how fast pressure waves die out</a><a class="btn" href="validation-07.html">07 · Sound speed in boiling LOX (equilibrium limit) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

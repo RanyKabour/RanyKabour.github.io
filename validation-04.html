@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 04: Cryogenic fluid hammer, DLR liquid nitrogen tests – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 04 of 12</p>
+  <h1 class="rep-t">Cryogenic fluid hammer, DLR liquid nitrogen tests</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-current="page" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong>, 35 of 36 checks (one first peak 0.6 % over its limit)</td>
+<td>Experiment, open raw data (DLR, CC BY 4.0)</td>
+<td>Liquid nitrogen, 85 to 89 K</td>
+<td>29 Nov 2026</td>
+<td>3 Dec 2026, same verdicts</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> against nine valve-closure tests in liquid nitrogen at a German Aerospace Center (DLR) cryogenic facility, with surges of 28 to 83 bar, the model gets steady pressures within sensor error, wave speed within 3 %, and first peaks within 1 to 6 %, always on the high (safe) side.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Water rigs don't test what makes a cryogenic line different: a liquid whose density and sound speed change strongly with pressure, at feed-line velocities and surge levels. This dataset is the closest public match to a LOX feed line. It uses liquid nitrogen at 85 to 89 K (LOX runs at about 90 K) in a 19 mm vacuum-jacketed stainless line, at 4.9 to 13 m/s. The raw 10 kHz pressure signals are published, so the comparison uses the measured traces themselves rather than curves read off a figure.</p>
+<h2>Reference</h2>
+<p>Klein, S., Traudt, T., Deeken, J. (2025), <em>Liquid Nitrogen Fluid Hammer: PS-LN2-Set1</em>, Zenodo, doi:10.5281/zenodo.15526459 (CC BY 4.0). Facility: Klein, Traudt &amp; Oschwald (2023), <em>Experiments in Fluids</em> 64:30. Definitions of t = 0, P0 and T0: Klein (2024), DLR-FB-2024-06. How every case number was derived from the raw data is in <code>SOURCE.md</code>, <code>extract_data.py</code> and <code>build_cases.py</code>.</p>
+<h2>Setup</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td>9.29 m, 19 mm bore, 1.5 mm wall, falling 0.62° towards the valve, 186 cells (5 cm)</td>
+</tr>
+<tr>
+<td>Liquid</td>
+<td>CoolProp nitrogen at the measured T0 (thermocouple at sensor S1)</td>
+</tr>
+<tr>
+<td>Steady state</td>
+<td>velocity from the Coriolis flow meter. Wall roughness fitted to the measured S3→S1 friction drop, and tank and outlet pressure fitted to match S3 and the velocity</td>
+</tr>
+<tr>
+<td>Valve</td>
+<td>follows the measured piston stroke until it lands on its seal (area taken proportional to stroke, since the real area law isn't published)</td>
+</tr>
+<tr>
+<td>What is compared</td>
+<td>quantities that don't depend on the unknown valve area law: steady pressures, first peak at S1, wave speed from the S1→S3 transit, and the S1 plateau length until the tank reflection returns</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>5 % for peak, wave speed and plateau. The ±2.5 K thermocouple error alone moves ρ a v0 by ±3.4 %. Steady pressures within the sensor error (0.05 bar + 0.5 %). Limits were set before running eight of the nine tests</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>v0 [m/s]</th>
+<th>First peak at S1 [bar] measured / model</th>
+<th>Error</th>
+<th>Wave speed [m/s] measured / model</th>
+<th>Error</th>
+<th>S1 plateau error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20200806_13</td>
+<td>4.91</td>
+<td>28.46 / 29.42</td>
+<td>+3.4 %</td>
+<td>784 / 767</td>
+<td>−2.2 %</td>
+<td>−2.8 %</td>
+</tr>
+<tr>
+<td>20200806_5</td>
+<td>6.38</td>
+<td>37.87 / 38.31</td>
+<td>+1.2 %</td>
+<td>783 / 762</td>
+<td>−2.6 %</td>
+<td>−2.7 %</td>
+</tr>
+<tr>
+<td>20200803_8</td>
+<td>7.58</td>
+<td>45.30 / 46.14</td>
+<td>+1.9 %</td>
+<td>786 / 767</td>
+<td>−2.4 %</td>
+<td>−1.2 %</td>
+</tr>
+<tr>
+<td>20200803_11</td>
+<td>9.09</td>
+<td>55.51 / 56.33</td>
+<td>+1.5 %</td>
+<td>783 / 773</td>
+<td>−1.3 %</td>
+<td>−0.3 %</td>
+</tr>
+<tr>
+<td>20200806_15</td>
+<td>9.94</td>
+<td>61.03 / 62.02</td>
+<td>+1.6 %</td>
+<td>782 / 775</td>
+<td>−0.8 %</td>
+<td>+0.5 %</td>
+</tr>
+<tr>
+<td>20200805_9</td>
+<td>11.26</td>
+<td>65.70 / 69.36</td>
+<td><strong>+5.6 %</strong> (over the limit)</td>
+<td>789 / 769</td>
+<td>−2.5 %</td>
+<td>+1.9 %</td>
+</tr>
+<tr>
+<td>20200803_15</td>
+<td>11.84</td>
+<td>69.68 / 71.44</td>
+<td>+2.5 %</td>
+<td>764 / 753</td>
+<td>−1.5 %</td>
+<td>+0.3 %</td>
+</tr>
+<tr>
+<td>20200805_10</td>
+<td>12.27</td>
+<td>74.65 / 78.22</td>
+<td>+4.8 %</td>
+<td>795 / 784</td>
+<td>−1.4 %</td>
+<td>+1.1 %</td>
+</tr>
+<tr>
+<td>20200806_16</td>
+<td>12.95</td>
+<td>82.63 / 83.50</td>
+<td>+1.1 %</td>
+<td>790 / 788</td>
+<td>−0.2 %</td>
+<td>+0.4 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Checks passed: steady pressures 9 of 9 (the unfitted S2 sensor lies within −0.07 to +0.12 bar), first peak 8 of 9, wave speed 9 of 9, plateau 9 of 9.</p>
+<figure class="rf"><a href="assets/img/loxsim/val/04/dlr_ln2_summary.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/04/dlr_ln2_summary.png" alt="First peak, wave speed and plateau against flow speed" loading="lazy"></a><figcaption>First peak, wave speed and plateau against flow speed</figcaption></figure>
+
+<figure class="rf"><a href="assets/img/loxsim/val/04/dlr_ln2_20200803_8.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/04/dlr_ln2_20200803_8.png" alt="Test 20200803_8: measured traces and model" loading="lazy"></a><figcaption>Test 20200803_8: measured traces and model</figcaption></figure>
+
+<h2>Why it agrees, and where it doesn't</h2>
+<ul>
+<li><strong>Wave speed and timing agree</strong> because the model carries the real pressure dependence of nitrogen's density and sound speed. The remaining −1.7 % mean gap is within the temperature uncertainty. The Coriolis meter's density reading implies liquid 2.4 K colder than the thermocouple, and at that temperature the model's wave speed matches within 0.5 %.</li>
+<li><strong>First peaks are 1.1 to 5.6 % high (mean +2.6 %) and never low.</strong> A simpler constant-property MOC on the same cases lands within ±2.5 %. The extra rise in the model is the increase of ρ a with pressure, which the measured wave speeds also show. The measured peaks don't, and Phase 1 can't settle why. The candidates are the valve seal still leaking while it seats (the slow tail of the measured front shows that it does), the accuracy of the flow meter, motion of the coiled line (fluid-structure interaction isn't modeled), and unsteady friction.</li>
+<li><strong>The one miss (20200805_9, +5.6 % against a 5 % limit)</strong> is 0.6 % beyond a limit set by the temperature error alone. The model wasn't tuned to remove it. The pressure dependence that causes it is physics a LOX line needs, and erring high is the conservative direction for sizing.</li>
+<li><strong>The front shape is steeper than measured</strong> (not a pass/fail item). The valve still passes 1 to 2 % of its area for about 8 ms after the piston lands, and that area law isn't published. A sensitivity run shows how much this matters. If the valve is assumed to leave 3 % of its stroke open at landing, the peak drops 16 % and the front arrives 5 ms late (<a href="assets/img/loxsim/val/04/dlr_ln2_20200803_8_min.png" target="_blank" rel="noopener">figure</a>). That's why only shape-insensitive metrics are scored.</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<ul>
+<li>Each run stops when the line cavitates after the first surge. The second surge and the cavity need the valve's real area law near the seat and a pinned-down liquid temperature, so they're left for when that information exists.</li>
+<li>Fluid-structure interaction of the line isn't modeled. In a rigidly anchored feed line it's small, and adding it would mean a structural model for every line.</li>
+</ul>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v04_dlr_20200803_8.html" data-tag="Validation 04 · playback" data-title="Cryogenic fluid hammer, DLR liquid nitrogen tests: 7.6 m/s">7.6 m/s</button></td>
+<td>7.6 m/s: closure, the surge running to the tank and back, and the run stopping where the valve end reaches the vapor pressure</td>
+<td>Measured pressure at S1, S2 and S3</td>
+</tr>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v04_dlr_20200805_9.html" data-tag="Validation 04 · playback" data-title="Cryogenic fluid hammer, DLR liquid nitrogen tests: 11.3 m/s, the test over its limit">11.3 m/s, the test over its limit</button></td>
+<td>11.3 m/s: the test whose first peak is 5.6 % high</td>
+<td>Measured pressure at S1, S2 and S3</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-03.html">← 03 · Water hammer measured on the Adelaide rig</a><a class="btn" href="validation-05.html">05 · Unsteady friction: how fast pressure waves die out →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

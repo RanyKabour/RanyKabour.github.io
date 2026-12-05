@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 01: Joukowsky pressure rise in a LOX line – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 01 of 12</p>
+  <h1 class="rep-t">Joukowsky pressure rise in a LOX line</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-current="page" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong></td>
+<td>Analytical (textbook water hammer theory)</td>
+<td>Liquid oxygen, 90 K, 30 bar</td>
+<td>29 Nov 2026</td>
+<td>3 Dec 2026, identical</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> when a valve slams shut, the model gives the textbook pressure spike to 0.3 % and its timing to 0.03 %.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Instantly shutting a valve stops the moving liquid and sends a pressure wave up the line. Textbook theory gives its height, ΔP = ρ a V0 (Joukowsky), and its period, 4L/a. Any feed line code has to get this right before anything else, because every later surge, cavity and collapse is built on it. Friction and heat transfer are turned off, so the only thing left to get wrong is the numerical method.</p>
+<h2>Reference</h2>
+<p>Wylie, E. B., Streeter, V. L. (1993), <em>Fluid Transients in Systems</em>, Prentice Hall, Ch. 1 and 2. The wave speed a is the Korteweg value for this pipe, computed by the model's network builder. A method-of-characteristics (MOC) solution on the same case serves as a second reference. On this frictionless line it is exact.</p>
+<h2>Setup</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td>3 m of 1.5 in 316 stainless tube (34.8 mm bore, 1.65 mm wall), anchored</td>
+</tr>
+<tr>
+<td>Liquid</td>
+<td>LOX at 90 K, 30 bar, V0 = 2.086 m/s</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>valve at the end shut in 0.1 µs at t = 2 ms</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>120 cells, acoustic Courant number 1</td>
+</tr>
+<tr>
+<td>Acceptance limits (set before the run)</td>
+<td>plateau within 1 % of ρ a V0, period within 0.5 % of 4L/a</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Reference</th>
+<th>Model</th>
+<th>Error</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pressure plateau at the valve</td>
+<td>ρ a V0 = 21.016 bar</td>
+<td>21.077 bar</td>
+<td><strong>+0.29 %</strong></td>
+<td>1 %</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>4L/a = 13.676 ms</td>
+<td>13.679 ms</td>
+<td><strong>+0.03 %</strong></td>
+<td>0.5 %</td>
+</tr>
+<tr>
+<td>Peak ratio to the MOC, half-cycles 1 to 8</td>
+<td>1</td>
+<td>0.987 to 1.007</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mass conservation</td>
+<td>0</td>
+<td>2e-15 kg</td>
+<td>round-off</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rf"><a href="assets/img/loxsim/val/01/joukowsky_lox.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/01/joukowsky_lox.png" alt="Model against MOC and the Joukowsky level" loading="lazy"></a><figcaption>Model against MOC and the Joukowsky level</figcaption></figure>
+
+<h2>Why it agrees</h2>
+<p>The model solves the same mass and momentum balances that Joukowsky's result comes from, so on a single sharp wave it has to agree. The small +0.3 % is real physics rather than error. The model uses real LOX properties from CoolProp, and across a 21 bar step the LOX density rises 0.4 % and its sound speed 1 %. The textbook formula holds both constant. The same +0.3 % shows up on every LOX first peak in the later validations. The water cases, which have steps of only 2.6 bar, don't show it.</p>
+<h2>Limits, and why they stay</h2>
+<p>The model's time stepping (backward Euler, first order) rounds each wave front. Here the front is 1.2 ms wide after the first reflection and 3.0 ms after the fourth, against 0.03 ms in the MOC. That leaves the plateau height and the period unchanged, which is what this check measures, but it does lower peaks after many reflections. <a href="validation-02.html">02</a> measures this smoothing and shows the θ-scheme option that removes most of it. Backward Euler stays the default because it never overshoots a sharp front and it keeps every first peak.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v01_joukowsky_instant_closure.html" data-tag="Validation 01 · playback" data-title="Joukowsky pressure rise in a LOX line: Square wave after an instant closure">Square wave after an instant closure</button></td>
+<td>The square pressure wave running between valve and tank. Color the line by pressure or velocity, and hover for values</td>
+<td>MOC traces (dashed) at the valve and mid-line; P0 ± ρaV0 levels</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><span></span><a class="btn" href="validation-02.html">02 · Numerical accuracy against an exact reference (method of characteristics) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
