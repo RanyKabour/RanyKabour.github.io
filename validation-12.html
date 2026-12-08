@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 12 of 12</p>
+  <h1 class="rep-t">Helium needed to pressurize a LOX tank (NASA Centaur tank tests)</h1>
+  <p class="vstat"><span class="st fail">Fail</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-current="page" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fail</strong> on helium mass (26 % low on average, 0 of 8 within 10 %). <strong>Pass</strong> on tank pressure and conservation</td>
+<td>Experiment, NASA technical memorandum (8 expulsions)</td>
+<td>LOX at 95.6 K, helium at 142 to 293 K</td>
+<td>29 Nov 2026</td>
+<td>3 Dec 2026, identical</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> the tank model holds the tank pressure exactly as the test did and conserves mass and energy to round-off, but it predicts 26 % less helium than was used. The cause is that it treats the ullage gas as perfectly mixed, while the real one is stratified.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>A rocket tank is kept at pressure by injecting helium into the gas space (ullage) as the LOX drains out. How much helium is needed depends on how much the gas cools against the cold liquid and walls, and how much oxygen evaporates into it. The coupled tank in this model is meant to give the feed line its inlet pressure. This test asks the harder question of whether it can also predict the helium consumption.</p>
+<h2>Reference</h2>
+<p>Lacovic, R. F. (1970), <em>Comparison of experimental and calculated helium requirements for pressurization of a Centaur liquid oxygen tank</em>, NASA TM X-2013, NASA Lewis Research Center (NTRS 19700018327). The tank is a thick-walled Centaur-shaped oblate spheroid, 9.83 m³, full of saturated LOX, drained at 25.5 kg/s with helium regulated to 34 or 40 psia. Table II gives the measured helium for each test, as well as the prediction of NASA's own program (the Lewis program, 1.9 % average error). The table was read column by column and cross-checked, and every value is documented in <code>SOURCE.md</code> and <code>tests.csv</code>.</p>
+<h2>Setup</h2>
+<p>The eight tests that start from a full tank (7, 8, 9, 10, 11A, 12A, 13A, 14A). Each uses the test's own pressure, helium inlet temperature, expulsion time and measured wall heat input. The tank model is a single well-mixed ullage with one wall node and free-surface evaporation, run in four phase-change variants. The default is gas-side diffusion with the vapor at interface temperature. Acceptance: helium within 10 % of measured.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>P [psia]</th>
+<th>Helium in [K]</th>
+<th>Measured [kg]</th>
+<th>NASA Lewis program</th>
+<th><strong>Model (default)</strong></th>
+<th>Model, no phase change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>34</td>
+<td>278</td>
+<td>8.854</td>
+<td>−1.4 %</td>
+<td><strong>−26.5 %</strong></td>
+<td>−13.4 %</td>
+</tr>
+<tr>
+<td>8</td>
+<td>34</td>
+<td>279</td>
+<td>8.709</td>
+<td>−0.3 %</td>
+<td><strong>−25.4 %</strong></td>
+<td>−12.2 %</td>
+</tr>
+<tr>
+<td>9</td>
+<td>40</td>
+<td>275</td>
+<td>9.652</td>
+<td>+1.0 %</td>
+<td><strong>−17.8 %</strong></td>
+<td>−7.6 %</td>
+</tr>
+<tr>
+<td>10</td>
+<td>34</td>
+<td>142</td>
+<td>10.455</td>
+<td>−0.7 %</td>
+<td><strong>−20.1 %</strong></td>
+<td>−8.4 %</td>
+</tr>
+<tr>
+<td>11A</td>
+<td>34</td>
+<td>293</td>
+<td>5.148</td>
+<td>−2.0 %</td>
+<td><strong>−30.7 %</strong></td>
+<td>−18.9 %</td>
+</tr>
+<tr>
+<td>12A</td>
+<td>34</td>
+<td>291</td>
+<td>7.453</td>
+<td>+0.4 %</td>
+<td><strong>−24.8 %</strong></td>
+<td>−11.2 %</td>
+</tr>
+<tr>
+<td>13A</td>
+<td>34</td>
+<td>293</td>
+<td>3.084</td>
+<td>+0.4 %</td>
+<td><strong>−46.0 %</strong></td>
+<td>−39.0 %</td>
+</tr>
+<tr>
+<td>14A</td>
+<td>40</td>
+<td>292</td>
+<td>5.375</td>
+<td>+3.9 %</td>
+<td><strong>−19.8 %</strong></td>
+<td>−10.4 %</td>
+</tr>
+<tr>
+<td><strong>Mean</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1.9 % mean abs.</td>
+<td><strong>−26.4 %</strong> (0 of 8)</td>
+<td>−15.1 % (2 of 8)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What does pass: the ullage pressure is held within 0.1 psi of the regulator setting in every test, the ullage volume at the end matches the test, and mass is conserved to better than 5e-11 kg and energy to 3e-5 J (out of about 11 tonnes of LOX).</p>
+<figure class="rf"><a href="assets/img/loxsim/val/12/lacovic_helium.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/12/lacovic_helium.png" alt="Calculated against measured helium, all variants" loading="lazy"></a><figcaption>Calculated against measured helium, all variants</figcaption></figure>
+
+<figure class="rf"><a href="assets/img/loxsim/val/12/lacovic_test7.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/12/lacovic_test7.png" alt="Test 7: helium, evaporated oxygen and temperatures" loading="lazy"></a><figcaption>Test 7: helium, evaporated oxygen and temperatures</figcaption></figure>
+
+<h2>Why it fails</h2>
+<ol>
+<li><strong>It isn't numerical.</strong> Every variant under-predicts in every test, while conservation, pressure and volume are exact. So the gap is in what the model includes, not in how it solves it.</li>
+<li><strong>Evaporation into a well-mixed ullage is the largest part.</strong> A perfectly mixed ullage puts the incoming helium right at the liquid surface, which keeps the oxygen partial pressure low, so the surface keeps evaporating. In test 7 that's 34 kg of oxygen with the textbook formula. That vapor fills volume that helium would otherwise fill. Adding a gas-side diffusion resistance halves the evaporation and the error (−48 % → −26 %), and it's now the default.</li>
+<li><strong>Even with no evaporation the model is 15 % low, because its ullage is too warm.</strong> In test 7 the model ullage ends at 136.5 K, while the measured helium mass needs a mean of about 118 K. The real ullage is stratified, warm at the top and cold near the liquid. The dry upper wall is colder than a single wall node that also touches the liquid, and in this test the top half of the tank was cooled with liquid nitrogen. The short test 13A, where the ullage is a thin layer under the dome and these effects are strongest, is the worst at −46 %.</li>
+<li><strong>Trends are right in sign but too strong.</strong> Raising the pressure from 34 to 40 psia raises the measured helium by 9 % (model 16 %). Colder helium at 142 K instead of 278 K raises it by 18 % (model 25 %).</li>
+</ol>
+<h2>Limits, and why they stay</h2>
+<p>The project's goal is the feed line. For the feed line, the tank is a regulated pressure source, and the model gets that right, as the 0.1 psi results here show. NASA's own program reached 2 % with a one-dimensional stratified ullage and its own wall model. That's the level needed for helium sizing, and it's a significant model in its own right. It needs many gas layers and a wetted/dry wall split, and it adds run time to every feed-line case. So the decision (O15) was to make the diffusion fix the default now, record this miss openly, and plan the stratified ullage as the next tank work. Until then the model shouldn't be used to size a helium supply, or to predict the pressure of an unregulated tank with a helium ullage.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v12_lacovic_test7.html" data-tag="Validation 12 · playback" data-title="Helium needed to pressurize a LOX tank (NASA Centaur tank tests): Test 7, 415 s expulsion">Test 7, 415 s expulsion</button></td>
+<td>Test 7, a full 415 s expulsion: the tank draining, ullage pressure held by the regulated helium, and the outflow</td>
+<td>Regulator / measured ullage pressure (34 psia); helium used against the measured 8.854 kg and the NASA Lewis program</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-11.html">← 11 · Cavitation in an LN2 venturi (a limit of 1D models)</a><span></span></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

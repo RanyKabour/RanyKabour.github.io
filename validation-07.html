@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 07: Sound speed in boiling LOX (equilibrium limit) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 07 of 12</p>
+  <h1 class="rep-t">Sound speed in boiling LOX (equilibrium limit)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-current="page" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong></td>
+<td>Analytical (homogeneous equilibrium theory, from CoolProp saturation data)</td>
+<td>Saturated liquid and vapor oxygen, 1 and 3 bar</td>
+<td>30 Nov 2026</td>
+<td>3 Dec 2026, identical</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> in a mixture of boiling LOX and its vapor, a pressure wave travels at about 4 m/s, against 877 m/s in liquid LOX. The model gets that speed to 0.14 %.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>When a LOX line cavitates, the vapor-liquid mixture becomes extremely soft. The sound speed drops from hundreds of m/s to a few m/s, because a small pressure rise condenses vapor instead of compressing it. That collapse of the sound speed controls how cavities grow and collapse. The model solves separate equations for liquid and vapor, with heat and mass transfer between them. In the limit of fast transfer it has to reproduce the homogeneous equilibrium (HEM) sound speed, which comes straight from thermodynamics. If it didn't, its cavitation results couldn't be trusted.</p>
+<h2>Reference</h2>
+<p>HEM sound speed a² = (∂P/∂ρ)_s of the equilibrium mixture (Brennen, <em>Fundamentals of Multiphase Flow</em>, 2005, Ch. 9; Wallis, <em>One-dimensional Two-phase Flow</em>, 1969, Ch. 2), evaluated from CoolProp saturation properties along the isentrope and checked against CoolProp's own two-phase flash to 1e-5. The frozen (Wood) speed, with no phase change, is shown for contrast.</p>
+<h2>Setup</h2>
+<p>A rigid 2 m tube of saturated oxygen liquid and vapor, closed at the far end. A 200 Pa step enters at the open end. Every cell is in the vapor-cavity regime, where slip and both temperatures relax to saturation within 10 µs, much faster than the wave. The speed comes from the arrival times at 0.5, 1.0 and 1.5 m. The limit is 1 % of a_HEM.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>P</th>
+<th>Void α_g</th>
+<th>Cells</th>
+<th>Model</th>
+<th>a_HEM</th>
+<th>Error</th>
+<th>Frozen (Wood) speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 bar</td>
+<td>0.5</td>
+<td>100</td>
+<td>4.147 m/s</td>
+<td>4.141 m/s</td>
+<td><strong>+0.14 %</strong></td>
+<td>22.0 m/s</td>
+</tr>
+<tr>
+<td>1 bar</td>
+<td>0.2</td>
+<td>100</td>
+<td>2.637 m/s</td>
+<td>2.633 m/s</td>
+<td><strong>+0.12 %</strong></td>
+<td>27.5 m/s</td>
+</tr>
+<tr>
+<td>3 bar</td>
+<td>0.5</td>
+<td>100</td>
+<td>10.363 m/s</td>
+<td>10.359 m/s</td>
+<td><strong>+0.04 %</strong></td>
+<td>39.1 m/s</td>
+</tr>
+<tr>
+<td>1 bar</td>
+<td>0.5</td>
+<td>200</td>
+<td>4.147 m/s</td>
+<td>4.141 m/s</td>
+<td><strong>+0.13 %</strong></td>
+<td>22.0 m/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mass is conserved to 3e-15 kg.</p>
+<figure class="rf"><a href="assets/img/loxsim/val/07/hem_limit.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/07/hem_limit.png" alt="Arrival times and speeds" loading="lazy"></a><figcaption>Arrival times and speeds</figcaption></figure>
+
+<h2>Why it agrees</h2>
+<p>The equilibrium speed is set by the slope of the saturation curve: compressing the mixture must condense just enough vapor to stay on it. The model gets there through three pieces working together. These are the interfacial heat and mass transfer, the energy jump at the interface, and the solver's linearization of both. The fact that the answer lands on a thermodynamic limit the code never computes directly is a strong check on all three. The frozen speed, 5 to 10 times higher, shows how wrong a model without phase change would be.</p>
+<h2>Limits, and why they stay</h2>
+<p>This tests the fast-transfer limit only. Real cavities aren't always in equilibrium, and how fast vapor actually forms is a nucleation question, calibrated against measurements in <a href="validation-09.html">09</a>. One numerical note: if the time step is set only by the flow speed (a mixture Courant number of about 10), the front arrives 11 % early. The default acoustic time-step control avoids that, and it's left on for exactly this reason.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v07_hem_limit.html" data-tag="Validation 07 · playback" data-title="Sound speed in boiling LOX (equilibrium limit): Slow pressure front in boiling oxygen">Slow pressure front in boiling oxygen</button></td>
+<td>The slow pressure front crawling along the tube of boiling oxygen (1 bar, α_g = 0.5)</td>
+<td>Arrival times x / a_HEM and x / a_Wood at the three probes; half-step level</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-06.html">← 06 · Ransom water faucet (two-phase benchmark)</a><a class="btn" href="validation-08.html">08 · Flashing in a depressurized LOX line (conservation and physical checks) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

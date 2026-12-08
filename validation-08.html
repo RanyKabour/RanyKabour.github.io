@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 08: Flashing in a depressurized LOX line (conservation and physical checks) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 08 of 12</p>
+  <h1 class="rep-t">Flashing in a depressurized LOX line (conservation and physical checks)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-current="page" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong> (verification: physical and numerical properties, no measured data)</td>
+<td>Conservation laws and thermodynamic limits</td>
+<td>Liquid oxygen, 90 K</td>
+<td>30 Nov 2026</td>
+<td>3 Dec 2026, same verdicts</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> when a LOX line is suddenly vented below its vapor pressure, vapor appears where physics says it should, the line settles at the vapor pressure, and mass and energy are conserved to 1e-15 of the totals.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Going from all-liquid to two-phase is where two-fluid codes usually break. Void fractions jump from essentially zero, properties change by orders of magnitude, and a small error in vapor mass becomes a large error in volume. This test checks that the transition is handled cleanly. Vapor should appear only in liquid that has reached saturation, the liquid shouldn't be held unphysically superheated, and conservation has to hold through all of it. There's no experiment here. These are properties any correct model must have, and they're stated as limits before the run.</p>
+<h2>Reference</h2>
+<p>The physical and numerical requirements in the project's numerical-implementation spec (Sections 5, 8 and 11): saturation, superheat thresholds and conservation.</p>
+<h2>Setup</h2>
+<p>The nominal 3 m LOX pipe, closed upstream, LOX at 3 bar and 90 K at rest, opened at t = 0 to 0.5 bar (the vapor pressure is 0.99 bar). Two-phase regime model with the default nucleation settings.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Value</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vapor forms</td>
+<td>largest void 0.933</td>
+<td>&gt; 1e-3</td>
+</tr>
+<tr>
+<td>No vapor in subcooled liquid</td>
+<td>2.6e-6 (the helium nucleus)</td>
+<td>&lt; 1e-5</td>
+</tr>
+<tr>
+<td>Superheat where depressurization is slow</td>
+<td>0.44 K</td>
+<td>&lt; onset threshold + 0.1 K (0.6 K)</td>
+</tr>
+<tr>
+<td>Superheat anywhere</td>
+<td>1.76 K</td>
+<td>&lt; 15 K cap</td>
+</tr>
+<tr>
+<td>Flashing cells sit at the vapor pressure</td>
+<td>−3.8 % to −0.02 % of p_sat(T)</td>
+<td>within 5 %</td>
+</tr>
+<tr>
+<td>Mass error</td>
+<td>7e-16 of the line total</td>
+<td>&lt; 1e-10</td>
+</tr>
+<tr>
+<td>Energy error</td>
+<td>5e-16 of the line total</td>
+<td>&lt; 1e-10</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rf"><a href="assets/img/loxsim/val/08/phase_appearance.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/08/phase_appearance.png" alt="Pressure and void along the line, superheat" loading="lazy"></a><figcaption>Pressure and void along the line, superheat</figcaption></figure>
+
+<h2>Why it works</h2>
+<p>The rarefaction reaches the vapor pressure within 2 ms of the outlet and runs up the line. Behind it, the small seed of gas in each cell grows by evaporation and holds the pressure at saturation. At the closed end the liquid briefly goes 4 kPa into tension (0.44 K superheat, just under the 0.5 K onset threshold) before the nuclei grow and pull it back. Conservation holds to round-off because the solver updates conserved quantities directly, and every phase-change term moves mass and energy from one phase to the other rather than creating them.</p>
+<h2>Limits, and why they stay</h2>
+<p>This shows that the onset behaves sensibly, but not that the onset delay or growth rate are right for real LOX. That needs data, and the nucleation parameters were later calibrated on measured water column separation (<a href="validation-09.html">09</a>). Near the outlet the pressure falls faster than bubbles can grow, and the superheat reaches 1.8 K. That's physically plausible, and the forced-flashing cap (15 K) is never needed.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v08_phase_appearance.html" data-tag="Validation 08 · playback" data-title="Flashing in a depressurized LOX line (conservation and physical checks): Flashing front running up the line">Flashing front running up the line</button></td>
+<td>Color by void or superheat: the flashing front running up the line and the liquid leaving at about 30 m/s</td>
+<td>p_sat of the local liquid temperature along the line; p_sat(90 K) and outlet levels</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-07.html">← 07 · Sound speed in boiling LOX (equilibrium limit)</a><a class="btn" href="validation-09.html">09 · Column separation: vapor cavity and collapse pulse (Adelaide rig) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

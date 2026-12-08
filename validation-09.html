@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 09: Column separation: vapor cavity and collapse pulse (Adelaide rig) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 09 of 12</p>
+  <h1 class="rep-t">Column separation: vapor cavity and collapse pulse (Adelaide rig)</h1>
+  <p class="vstat"><span class="st pass">Pass</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-current="page" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong> with θ = 0.6 (collapse peak within 3 %). <strong>Partial</strong> with the default backward Euler step (peak 19 % low on the case grid)</td>
+<td>Experiment, peer-reviewed journal (5 traces, 60 runs)</td>
+<td>Water, 15.5 °C</td>
+<td>3 Dec 2026</td>
+<td>3 Dec 2026: calibration run reproduced (77.3 m and 92.7 m)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> after a fast valve closure the liquid column tears away from the valve, leaves a vapor cavity, and slams back. The model times the cavity within 0.5 % and, with its second-order-style time step, gets the collapse pressure spike within 3 % of the measurement.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>Column separation is the most violent event in a feed-line transient. When the pressure at a closed valve falls to the vapor pressure, a cavity opens. When the column comes back, the collapse can raise the pressure above the original water hammer peak. That pressure is what breaks lines and sensors. To get it right, a model needs cavitation onset (nucleation), the cavity's growth and collapse (two-phase flow), and a sharp short pulse (numerics), all at once. This is the hardest validation in the set, and it was also used once to calibrate the nucleation, with the parameters then frozen.</p>
+<h2>Reference</h2>
+<p>Bergant, A., Simpson, A. R. (1999), "Pipeline column separation flow regimes", <em>Journal of Hydraulic Engineering</em> 125(8), 835–848, doi:10.1061/(ASCE)0733-9429(1999)125:8(835). Five measured traces digitized (Figs. 3(a), 6(d), 8(d), 10(a)), the values printed in the text, and the 60 runs of Figs. 12 and 13. As an independent check of the case set-up, the discrete vapor cavity model (DVCM) was added to the project's MOC reference. It reproduces the paper's own DVCM (cavity 0.0635 s and peak 102.1 m, against the paper's 0.0635 s and 102.4 m). Details: <code>SOURCE.md</code>, <code>digitizing/</code>.</p>
+<h2>Setup</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rig</td>
+<td>copper pipe 37.23 m × 22.1 mm, 3.2° slope, valve closing in 9 ms (4 ms effective), a = 1319 m/s</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>upward and downward pipe, 10 to 22 m static head, V0 = 0.1 to 1.5 m/s</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>128 cells, two-fluid regime model, calibrated free gas 1e-7 (the only nucleation parameter the data can identify), everything else at defaults</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>one run (u22_v030). Every other run is held fixed with no re-tuning</td>
+</tr>
+<tr>
+<td>Time step</td>
+<td>θ = 1 (backward Euler, default) and θ = 0.6 (time-weighted acoustic coupling, added for this validation)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Result</h2>
+<p><strong>Calibration run u22_v030 (V0 = 0.30 m/s, 22 m head)</strong></p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Water hammer [m]</th>
+<th>Cavity opens [s]</th>
+<th>Collapses [s]</th>
+<th>Duration [s]</th>
+<th>Collapse peak [m]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measured</td>
+<td>62.5</td>
+<td>0.0662</td>
+<td>0.1298</td>
+<td>0.0636</td>
+<td><strong>95.6</strong></td>
+</tr>
+<tr>
+<td>Model θ = 1, 128 cells</td>
+<td>62.3</td>
+<td>0.0673</td>
+<td>0.1277</td>
+<td>0.0604 (−5 %)</td>
+<td>77.3 (−19 %)</td>
+</tr>
+<tr>
+<td><strong>Model θ = 0.6, 128 cells</strong></td>
+<td>62.3</td>
+<td>0.0655</td>
+<td>0.1288</td>
+<td><strong>0.0633 (−0.5 %)</strong></td>
+<td><strong>92.7 (−3 %)</strong></td>
+</tr>
+<tr>
+<td>Model θ = 0.6, 256 cells</td>
+<td></td>
+<td>0.0651</td>
+<td>0.1310</td>
+<td>0.0659</td>
+<td>95.0 (−0.6 %)</td>
+</tr>
+<tr>
+<td>DVCM (paper's method), 16 reaches</td>
+<td></td>
+<td>0.0653</td>
+<td>0.1288</td>
+<td>0.0635</td>
+<td>102.1 (+7 %)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rf"><a href="assets/img/loxsim/val/09/step9_theta_u22_v030.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/09/step9_theta_u22_v030.png" alt="Collapse pulse with θ = 1, 0.7, 0.6" loading="lazy"></a><figcaption>Collapse pulse with θ = 1, 0.7, 0.6</figcaption></figure>
+
+<p><strong>Held fixed: the other four traces (first-cavity duration)</strong></p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Measured</th>
+<th>θ = 1</th>
+<th>θ = 0.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>u12_v030</td>
+<td>0.0995 s</td>
+<td>−4.3 %</td>
+<td>+5.8 %</td>
+</tr>
+<tr>
+<td>u22_v140</td>
+<td>0.318 s</td>
+<td>−6.3 %</td>
+<td>−1.7 %</td>
+</tr>
+<tr>
+<td>d20_v071</td>
+<td>0.1626 s</td>
+<td>−5.2 %</td>
+<td>+1.7 %</td>
+</tr>
+<tr>
+<td>u22_v071</td>
+<td>0.1668 s</td>
+<td>−7.6 %</td>
+<td>−1.5 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Held fixed: the 60 runs of Figs. 12 and 13</strong></p>
+<ul>
+<li>All 60 run with no adjustment (7 CPU hours).</li>
+<li>Where the water hammer sets the largest head (45 runs), the model is within 0.03 rms of the measured head ratio. The paper's DVCM is at 0.07.</li>
+<li>Where a collapse pulse sets the largest head (15 runs), the error in the head ratio is −0.19 mean / 0.24 rms with θ = 1 and <strong>−0.02 mean / 0.11 rms with θ = 0.6</strong>. The DVCM is +0.14 / 0.18.</li>
+<li>First-cavity duration: 3.5 % short on average with θ = 1, 2.9 % long with θ = 0.6.</li>
+</ul>
+<figure class="rf"><a href="assets/img/loxsim/val/09/theta06_global_fig12_fig13_pulse.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/09/theta06_global_fig12_fig13_pulse.png" alt="15 collapse-pulse runs with θ = 0.6" loading="lazy"></a><figcaption>15 collapse-pulse runs with θ = 0.6</figcaption></figure>
+
+<h2>Why it works, and why it first didn't</h2>
+<ul>
+<li><strong>The first runs stopped at the cavity opening.</strong> The cause was a missing derivative in the linearized temperature of a gas nucleus. When vapor enters a nitrogen bubble its composition changes, and that wasn't in the Jacobian. It was fixed in the closure module (decision D45), without touching the solver core. Water was a harsh test: at 1.7 kPa its vapor is 78 000 times less dense than the liquid, so tiny mass errors become large void errors.</li>
+<li><strong>Calibration identified one parameter, not three.</strong> Only the free gas changes the result. The bubble number density and the superheat onset can't be identified from these data, so they were left at their defaults instead of being tuned.</li>
+<li><strong>The collapse pulse was cut by the time stepping, not by the physics.</strong> A grid study with θ = 1 gave 77.3 / 85.8 / 91.7 m at 128 / 256 / 512 cells. Halving only the time step gave the same 85.7 m as doubling the cells, which shows the cut comes from first-order time integration smoothing a few-ms-wide pulse. That was the trigger set earlier for adding a θ-scheme. At θ = 0.6 the 128-cell case grid beats backward Euler on 4× the cells, and the peak moves only 2 % when the grid is halved (8 % with θ = 1).</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<ul>
+<li><strong>θ = 0.6 costs about twice the run time and rings briefly at sharp fronts</strong> (spikes lasting under 1 ms where the column hits the valve, which the measurement doesn't show). That's why the default stays θ = 1. It never rings, it keeps every first peak, and every earlier result stays as it was. The recommendation is θ = 0.6 when a collapse peak matters, checked against θ = 0.7.</li>
+<li><strong>θ = 0.5 (pure trapezoidal) overshoots the collapse by 27 %</strong>, so it isn't offered as a recommendation.</li>
+<li><strong>The low-head run u12_v030 rings most with θ = 0.6</strong>, and its cavity is 6 % long. A fix exists (θ = 1 locally where gas appears or vanishes) and is recorded for later. It isn't built yet because the effect on peak pressures is small.</li>
+<li><strong>For LOX, no measurement says how much helium the liquid carries as nuclei.</strong> The user guide says to check a collapse peak at free gas 1e-6 and 1e-7.</li>
+</ul>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v09_u22_v030_theta1.html" data-tag="Validation 09 · playback" data-title="Column separation: vapor cavity and collapse pulse (Adelaide rig): Calibration run, θ = 1">Calibration run, θ = 1</button></td>
+<td>Calibration run, backward Euler: cavity at the valve and a rounded collapse pulse</td>
+<td>Measured valve pressure, printed peak (95.6 m), measured cavity opening and collapse times, vapor pressure</td>
+</tr>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v09_u22_v030_theta06.html" data-tag="Validation 09 · playback" data-title="Column separation: vapor cavity and collapse pulse (Adelaide rig): Calibration run, θ = 0.6">Calibration run, θ = 0.6</button></td>
+<td>Same run with θ = 0.6: the sharp collapse pulse. Overlay the valve pressure with the θ = 1 page to compare</td>
+<td>Measured valve pressure, printed peak (95.6 m), measured cavity opening and collapse times, vapor pressure</td>
+</tr>
+</tbody>
+</table></div>
+<p>More figures: calibration (<a href="assets/img/loxsim/val/09/step9_calibration_u22_v030.png" target="_blank" rel="noopener">free gas levels</a>), <a href="assets/img/loxsim/val/09/step9_grid_u22_v030.png" target="_blank" rel="noopener">grid study</a>, <a href="assets/img/loxsim/val/09/global_fig12_fig13.png" target="_blank" rel="noopener">all 60 runs, θ = 1</a>, and the five traces with θ = 0.6 (<a href="assets/img/loxsim/val/09/theta06_global_fig12_fig13_pulse.png" target="_blank" rel="noopener">global fig12 fig13 pulse</a>, <a href="assets/img/loxsim/val/09/theta06_trace_d20_v071.png" target="_blank" rel="noopener">trace d20 v071</a>, <a href="assets/img/loxsim/val/09/theta06_trace_u12_v030.png" target="_blank" rel="noopener">trace u12 v030</a>, <a href="assets/img/loxsim/val/09/theta06_trace_u22_v030.png" target="_blank" rel="noopener">trace u22 v030</a>, <a href="assets/img/loxsim/val/09/theta06_trace_u22_v071.png" target="_blank" rel="noopener">trace u22 v071</a>, <a href="assets/img/loxsim/val/09/theta06_trace_u22_v140.png" target="_blank" rel="noopener">trace u22 v140</a>).</p>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-08.html">← 08 · Flashing in a depressurized LOX line (conservation and physical checks)</a><a class="btn" href="validation-10.html">10 · Cavitating venturi: choked flow (NASA nozzle, water) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

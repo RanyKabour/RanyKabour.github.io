@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 05: Unsteady friction: how fast pressure waves die out – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 05 of 12</p>
+  <h1 class="rep-t">Unsteady friction: how fast pressure waves die out</h1>
+  <p class="vstat"><span class="st partial">Partial</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-current="page" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Partial</strong>: with θ = 0.6 the decay is within 2 to 8 % of measured at 0.2 to 0.3 m/s and 20 % low at 0.1 m/s (laminar)</td>
+<td>Experiment, peer-reviewed journal</td>
+<td>Water, 15.5 °C</td>
+<td>2 Dec 2026</td>
+<td><strong>Re-run with θ = 0.6 on 3 Dec 2026: improved</strong>, new numbers below</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> textbook (quasi-steady) friction damps water hammer waves 4 to 12 times too slowly. With an unsteady friction model and the θ time step, the model follows the measured decay over ten reflections.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>After the first peak, the pressure waves in a line bounce back and forth and slowly die out. How fast they die out decides the later peaks, the fatigue loading, and how long a feed system rings after a valve event. Steady-flow friction factors underestimate this damping badly, because in a fast transient the velocity profile near the wall changes faster than the bulk flow. Unsteady friction models (Brunone, Zielke, Vardy-Brown) correct for this. This test uses the same three measurements as <a href="validation-03.html">03</a> and checks the head drop from the 1st to the 6th pressure peak.</p>
+<h2>Reference</h2>
+<p>Bergant, A., Simpson, A. R., Vítkovský, J. (2001), <em>Journal of Hydraulic Research</em> 39(3), 249–257 (same traces as <a href="validation-03.html">03</a>). The models are Brunone with Vardy's coefficient (no fitting), Zielke (laminar, exact weighting function) and Vardy-Brown (turbulent). Each model is also run in the project's method-of-characteristics (MOC) reference. The MOC has no numerical damping, so it separates what the friction model does from what the time stepping does.</p>
+<h2>Setup</h2>
+<p>Same case files as <a href="validation-03.html">03</a>: 128 cells, V0 = 0.10 / 0.20 / 0.30 m/s (Re 1870 / 3750 / 5600). The unsteady friction model is one case setting (<code>closures.unsteady_friction</code>). The solver is run with θ = 1 (backward Euler, as first recorded) and θ = 0.6 (the time step added in Step 9, re-run for this page).</p>
+<h2>Result</h2>
+<p>Head drop from the 1st to the 6th peak as a fraction of the measured drop (1.00 = exact). Measured drops are 3.61 / 6.75 / 10.00 m.</p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>V0 [m/s]</th>
+<th>MOC (no numerical damping)</th>
+<th>Solver θ = 1 (first recorded)</th>
+<th><strong>Solver θ = 0.6 (re-run)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quasi-steady (none)</td>
+<td>0.10 / 0.20 / 0.30</td>
+<td>0.08 / 0.20 / 0.26</td>
+<td>0.18 / 0.28 / 0.41</td>
+<td>0.08 / 0.19 / 0.26</td>
+</tr>
+<tr>
+<td>Brunone</td>
+<td></td>
+<td>1.13 / 0.98 / 0.94</td>
+<td>1.19 / 1.27 / 1.26</td>
+<td>1.13 / 1.21 / 1.19</td>
+</tr>
+<tr>
+<td>Zielke</td>
+<td></td>
+<td>0.65 / 0.78 / 0.84</td>
+<td>1.03 / 1.16 / 1.23</td>
+<td>0.77 / 0.90 / 0.96</td>
+</tr>
+<tr>
+<td><strong>Vardy-Brown</strong></td>
+<td></td>
+<td>0.68 / 0.79 / 0.83</td>
+<td>1.06 / 1.19 / 1.25</td>
+<td><strong>0.80 / 0.92 / 0.98</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Period at 0.30 m/s: measured 0.1150 s. Quasi-steady 0.1138 s (−1.0 %), Vardy-Brown with θ = 0.6 0.1144 s (−0.5 %), Brunone 0.1153 s (+0.3 %).</p>
+<figure class="rf"><a href="assets/img/loxsim/val/05/theta06_bergant2001_unsteady_v030.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/05/theta06_bergant2001_unsteady_v030.png" alt="V0 = 0.30 m/s, θ = 0.6: MOC (top) and solver (bottom) with each friction model" loading="lazy"></a><figcaption>V0 = 0.30 m/s, θ = 0.6: MOC (top) and solver (bottom) with each friction model</figcaption></figure>
+
+<p>(θ = 0.6 at <a href="assets/img/loxsim/val/05/theta06_bergant2001_unsteady_v010.png" target="_blank" rel="noopener">0.10</a> and <a href="assets/img/loxsim/val/05/theta06_bergant2001_unsteady_v020.png" target="_blank" rel="noopener">0.20 m/s</a>. The first-recorded θ = 1 figures are <a href="assets/img/loxsim/val/05/bergant2001_unsteady_v010.png" target="_blank" rel="noopener">v010</a>, <a href="assets/img/loxsim/val/05/bergant2001_unsteady_v020.png" target="_blank" rel="noopener">v020</a> and <a href="assets/img/loxsim/val/05/bergant2001_unsteady_v030.png" target="_blank" rel="noopener">v030</a>.)</p>
+<h2>Why it works, and where it doesn't</h2>
+<ul>
+<li><strong>Quasi-steady friction can't damp these waves.</strong> Even in the exact MOC it gives 8 to 26 % of the measured decay. That's the known physics, and the reason unsteady models exist.</li>
+<li><strong>With θ = 1 the solver damped too much (3 to 27 %),</strong> and part of that wasn't friction at all. First-order time stepping rounds every front, and the rounding adds to the friction damping. The proof is in the quasi-steady row: θ = 1 gives 0.41 at 0.30 m/s where the exact MOC gives 0.26. This was recorded as open point O23.</li>
+<li><strong>With θ = 0.6 that numerical part is gone.</strong> The quasi-steady solver now matches the MOC to two digits (0.08 / 0.19 / 0.26), so what remains is the friction model itself. Vardy-Brown is then within 2 % of the measured decay at 0.30 m/s, 8 % at 0.20 m/s and 20 % low at 0.10 m/s. The measured period is matched to 0.5 %, and the rounded wave tops follow the measured shape (figure).</li>
+<li><strong>At 0.10 m/s (laminar, Re 1870) every convolution model under-damps,</strong> in the MOC (0.65 to 0.68) as well as the solver. That's a limit of the friction models, not the code. Bergant et al. (2001) reach the same conclusion with their own models.</li>
+<li><strong>Brunone over-damps in the solver (1.13 to 1.21) but not in the MOC.</strong> Its term uses the spatial velocity gradient, which reacts to any residual smoothing at the front. It's still offered as the cheap option because it needs no memory.</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<ul>
+<li><strong>Quasi-steady friction stays the default.</strong> It gives the right first peak (<a href="validation-03.html">03</a>), it's the cheapest, and switching would change every earlier result. Vardy-Brown (or Zielke below Re 2300) is one setting away when later peaks or ringing matter.</li>
+<li><strong>θ = 0.6 stays opt-in.</strong> It costs about twice the run time and overshoots an instant closure's first front by a few percent on coarse grids (<a href="validation-02.html">02</a>). For a design-pressure question the default is the conservative choice.</li>
+</ul>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v05_adelaide_v030_vardy_brown.html" data-tag="Validation 05 · playback" data-title="Unsteady friction: how fast pressure waves die out: Vardy-Brown, θ = 1">Vardy-Brown, θ = 1</button></td>
+<td>V0 = 0.30 m/s, Vardy-Brown, θ = 1</td>
+<td>Measured valve pressure</td>
+</tr>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v05_adelaide_v030_vardy_brown_theta06.html" data-tag="Validation 05 · playback" data-title="Unsteady friction: how fast pressure waves die out: Vardy-Brown, θ = 0.6">Vardy-Brown, θ = 0.6</button></td>
+<td>Same with θ = 0.6. Compare the valve pressure trace with the θ = 1 page</td>
+<td>Measured valve pressure</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-04.html">← 04 · Cryogenic fluid hammer, DLR liquid nitrogen tests</a><a class="btn" href="validation-06.html">06 · Ransom water faucet (two-phase benchmark) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

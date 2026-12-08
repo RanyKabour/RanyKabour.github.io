@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation 11: Cavitation in an LN2 venturi (a limit of 1D models) – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Validation 11 of 12</p>
+  <h1 class="rep-t">Cavitation in an LN2 venturi (a limit of 1D models)</h1>
+  <p class="vstat"><span class="st fail">Fail</span></p>
+  <ol class="vs vs-page" aria-label="The 12 validations"><li><a class="pass" href="validation-01.html" aria-label="01: Joukowsky pressure rise in a LOX line, Pass">01<small>Pass</small></a></li><li><a class="pass" href="validation-02.html" aria-label="02: Numerical accuracy against an exact reference (method of characteristics), Pass">02<small>Pass</small></a></li><li><a class="pass" href="validation-03.html" aria-label="03: Water hammer measured on the Adelaide rig, Pass">03<small>Pass</small></a></li><li><a class="pass" href="validation-04.html" aria-label="04: Cryogenic fluid hammer, DLR liquid nitrogen tests, Pass">04<small>Pass</small></a></li><li><a class="partial" href="validation-05.html" aria-label="05: Unsteady friction: how fast pressure waves die out, Partial">05<small>Partial</small></a></li><li><a class="pass" href="validation-06.html" aria-label="06: Ransom water faucet (two-phase benchmark), Pass">06<small>Pass</small></a></li><li><a class="pass" href="validation-07.html" aria-label="07: Sound speed in boiling LOX (equilibrium limit), Pass">07<small>Pass</small></a></li><li><a class="pass" href="validation-08.html" aria-label="08: Flashing in a depressurized LOX line (conservation and physical checks), Pass">08<small>Pass</small></a></li><li><a class="pass" href="validation-09.html" aria-label="09: Column separation: vapor cavity and collapse pulse (Adelaide rig), Pass">09<small>Pass</small></a></li><li><a class="pass" href="validation-10.html" aria-label="10: Cavitating venturi: choked flow (NASA nozzle, water), Pass">10<small>Pass</small></a></li><li><a class="fail" href="validation-11.html" aria-current="page" aria-label="11: Cavitation in an LN2 venturi (a limit of 1D models), Fail">11<small>Fail</small></a></li><li><a class="fail" href="validation-12.html" aria-label="12: Helium needed to pressurize a LOX tank (NASA Centaur tank tests), Fail">12<small>Fail</small></a></li></ol>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep vpage">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Reference</th>
+<th>Fluid</th>
+<th>Result recorded</th>
+<th>Re-checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fail</strong>: outside what a 1D model can resolve. Kept as a documented limit</td>
+<td>Experiment, NBS technical note</td>
+<td>Liquid nitrogen, 78 to 89 K</td>
+<td>30 Nov 2026</td>
+<td>3 Dec 2026, same verdicts</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="one">
+<p><strong>In one line:</strong> all six measured runs had a developed cavity, and the model forms none. The reason is that the cavities start on a curved wall where the local pressure is lower than the cross-section average that any 1D model computes.</p>
+</blockquote>
+<h2>What is tested and why it matters</h2>
+<p>This dataset was meant to calibrate how fast vapor forms in a cryogen (the nucleation parameters). It's one of very few with photographed, measured cavities in liquid nitrogen. When the model formed no cavity, the question became whether the nucleation was wrong or whether the experiment was outside what any 1D model can see. The answer decides what data can be trusted to tune the model.</p>
+<h2>Reference</h2>
+<p>Edmonds, D. K., Hord, J. (1969), <em>Incipient and Developed Cavitation in Liquid Cryogens</em>, NBS Technical Note 374 (NASA CR-100912). Used: Fig. 2 (venturi contour), Fig. 6 (Run 107 measured wall-pressure depression), Fig. 7 (six developed 3.25 in cavities with T0, V0 and cavitation number Kv). Details are in <code>SOURCE.md</code>.</p>
+<h2>Setup</h2>
+<p>The venturi contour is a chain of constant-diameter segments with 1 mm cells. The flow enters at the measured velocity against the outlet pressure that gives each run's Kv, using the default nucleation and no wall friction or heat. Each run lasts 25 ms and is steady from about 12 ms.</p>
+<h2>Result</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>T0 [K]</th>
+<th>V0 [m/s]</th>
+<th>Kv measured</th>
+<th>Lowest 1D pressure − p_v [kPa]</th>
+<th>Largest void</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>140 R, 35 ft/s</td>
+<td>77.83</td>
+<td>10.74</td>
+<td>1.86</td>
+<td>+13.4</td>
+<td>3e-6</td>
+<td>3.25 in cavity</td>
+</tr>
+<tr>
+<td>140 R, 73 ft/s</td>
+<td>78.17</td>
+<td>22.22</td>
+<td>2.15</td>
+<td>+116.9</td>
+<td>2e-6</td>
+<td>3.25 in cavity</td>
+</tr>
+<tr>
+<td>150 R, 46 ft/s</td>
+<td>83.72</td>
+<td>13.97</td>
+<td>1.53</td>
+<td>−2.7</td>
+<td>3e-6</td>
+<td>3.25 in cavity</td>
+</tr>
+<tr>
+<td>Run 107</td>
+<td>83.61</td>
+<td>22.29</td>
+<td>2.04</td>
+<td>+81.2</td>
+<td>2e-6</td>
+<td>3.25 in cavity, wall 47 to 52 kPa <strong>below</strong> p_v</td>
+</tr>
+<tr>
+<td>160 R, 38 ft/s</td>
+<td>89.28</td>
+<td>11.66</td>
+<td>0.97</td>
+<td>−30.1</td>
+<td>1.6e-4</td>
+<td>3.25 in cavity</td>
+</tr>
+<tr>
+<td>160 R, 74 ft/s</td>
+<td>89.28</td>
+<td>22.60</td>
+<td>1.82</td>
+<td>+45.6</td>
+<td>2e-6</td>
+<td>3.25 in cavity</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cavities formed: measured 6 of 6, model 0 of 6.</p>
+<figure class="rf"><a href="assets/img/loxsim/val/11/edmonds_hord_venturi.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/val/11/edmonds_hord_venturi.png" alt="Run 107 measured depression against the 1D pressure, and all six runs" loading="lazy"></a><figcaption>Run 107 measured depression against the 1D pressure, and all six runs</figcaption></figure>
+
+<h2>Why it fails</h2>
+<ul>
+<li><strong>The model does what 1D physics says.</strong> From inlet to throat the pressure drops 1.47 times the dynamic pressure, against the ideal 1D value of 1.56. The 6 % deficit comes from the stepped contour.</li>
+<li><strong>The measured cavities start where 1D can't look.</strong> They begin on the wall of the curved contraction, 24° around the quarter-round. Streamline curvature there pushes the wall pressure well below the area average. The paper's wall pressure coefficients are well above 1.56. Four of the six runs have Kv above 1.56, so in any 1D model their throat stays above the vapor pressure, whatever the nucleation parameters.</li>
+<li><strong>The two runs that do go below p_v</strong> spend about 1 ms in the 13 mm throat. In that time the default nucleation grows only 3e-6 and 1.6e-4 void. That one number, the growth rate at about 30 kPa of tension, was carried forward into the calibration in <a href="validation-09.html">09</a>.</li>
+</ul>
+<h2>Limits, and why they stay</h2>
+<p>Calibrating on this data would have tuned the nucleation to make up for missing geometry, and the result would have been wrong everywhere else. So the decision (D33) was not to calibrate here and to calibrate instead on column separation at a valve (<a href="validation-09.html">09</a>), where the cavity forms in the area-averaged pressure the model actually computes. Resolving wall curvature would need a 2D or 3D model of the venturi. That's a different tool, and too costly to run inside a whole-feed-system transient. For flow control, the venturi's choke law is validated separately (<a href="validation-10.html">10</a>). This data still supports one assumption of that law: the pressure printed under each cavity photograph equals p_v(T0) within 0.3 %.</p>
+<h2>Runs and playbacks</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What you see</th>
+<th>Validation data on the page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><button type="button" class="pbb" data-src="demos/validation/v11_edmonds_hord_run107.html" data-tag="Validation 11 · playback" data-title="Cavitation in an LN2 venturi (a limit of 1D models): Run 107, pressure along the venturi">Run 107, pressure along the venturi</button></td>
+<td>Run 107: pressure along the venturi contour, lowest at the throat and still above the vapor pressure</td>
+<td>Measured cavity pressures along the venturi; vapor pressure; mean measured cavity pressure at the throat</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="vnav" aria-label="Other validations"><a class="btn" href="validation-10.html">← 10 · Cavitating venturi: choked flow (NASA nozzle, water)</a><a class="btn" href="validation-12.html">12 · Helium needed to pressurize a LOX tank (NASA Centaur tank tests) →</a></nav>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

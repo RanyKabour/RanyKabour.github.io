@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rany Kabour – Portfolio</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.hx-fig{margin-top:clamp(24px,5vw,60px)}
+.hero{align-items:start}
+.hero .hero-txt{margin-top:0}
+.hx-sw{flex-wrap:nowrap!important}
+.hx-sw button,.hx-sw .btn{font-size:.78rem;padding:.45em .7em;white-space:nowrap}
+.hx-plot{position:relative}
+.hx-plot .ramp{position:absolute;top:30%;right:9%;width:max-content;margin:0;background:var(--bg);white-space:nowrap}
+#hxRamp{display:inline-block;width:110px}
+#home{padding-bottom:0}
+#about{padding-top:0}
+</style>
+<style>
+.top .cv-wrap{position:relative}
+.top .cv-wrap .cv-menu{left:auto;right:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+
+<!-- ============ 1. HERO (section 1) ============ -->
+<section class="band" id="home"><div class="wrap hero">
+  <div class="hero-txt">
+    <h1>Rany Kabour</h1>
+    <p class="lead">Propulsion and Fluid Systems Engineer</p>
+    <p class="intro">I design, model and test oxidizer feed systems, from N₂O flight hardware for a CubeSat to transient simulation of cryogenic LOX feed lines. I check my models against test data, then use them to make design decisions.</p>
+    <dl class="proof">
+      <div><dt>TRL 8</dt><dd>2U CubeSat hybrid propulsion system, qualified and delivered<span class="nx">Launch scheduled<br>Targeting TRL 9</span></dd></div>
+      <div><dt>70 tests</dt><dd>Qualification and acceptance campaign to SpaceX Rideshare requirements</dd></div>
+      <div><dt>12 checks</dt><dd>9 pass, 1 partial, 2 fail.<br>Loxsim, an engineering tool for LOX feed lines.</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn pri" href="#contact">Contact</a>
+      <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+    </div>
+    <p class="avail"><span>Open to relocation</span><span>Recommendation letter available on request</span></p>
+  </div>
+
+  <figure class="sheet hero-fig hx-fig" id="hxDemo"><svg aria-hidden="true"></svg><div class="sheet-in">
+    <div class="sw hx-sw" role="group" aria-label="Closure">
+      <button type="button" data-run="safe" aria-pressed="true">Recommended · 30 ms</button>
+      <button type="button" data-run="limit" aria-pressed="false">At the limit · 17.6 ms</button>
+      <button type="button" data-run="over" aria-pressed="false">Over the limit · 10 ms</button>
+      <a class="btn pri" href="#loxsim">View more</a>
+    </div>
+    <p class="sw-info" id="hxInfo" aria-live="polite"></p>
+    <div class="hx-plot"><svg class="ld" viewBox="0 22 600 214" role="img" aria-labelledby="hxTt">
+      <title id="hxTt">Feed line: a LOX tank feeds a 4.5 m line through a calibration orifice and the main ball valve to the injector and chamber. The line is shaded by the simulated pressure at the time on the slider.</title>
+      <defs>
+        <pattern id="hxLiq" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hl" x1="0" y1="0" x2="0" y2="6"/></pattern>
+        <clipPath id="hxTank"><rect x="31" y="31" width="88" height="168" rx="44"/></clipPath>
+      </defs>
+      <g clip-path="url(#hxTank)"><rect x="30" y="86" width="90" height="114" fill="url(#hxLiq)"/></g>
+      <line class="ins" x1="31" y1="86" x2="119" y2="86" stroke-width="1.2"/>
+      <rect class="ins" x="30" y="30" width="90" height="170" rx="45"/>
+      <text class="tk" x="75" y="140">LOX</text>
+      <g id="hxPipe"></g>
+      <path class="w" d="M117 165H458M117 177H458"/>
+      <path class="w" d="M330 156V167M330 175V186" stroke-width="3"/>
+      <path class="w wf" d="M379 159V183L395 171ZM411 159V183L395 171Z"/>
+      <circle class="w wf" cx="395" cy="171" r="7"/>
+      <line id="hxBall" class="ins" x1="388" y1="171" x2="402" y2="171"/>
+      <path class="w" d="M395 159V146"/>
+      <rect class="w wf" x="386" y="130" width="18" height="16"/>
+      <text class="sym" x="395" y="138">M</text>
+      <rect class="w wf" x="458" y="140" width="7" height="62"/>
+      <path class="w" d="M465 140H506L522 160L546 146M465 202H506L522 182L546 196"/>
+      <circle id="hxCav" class="cav" cx="362" cy="171" r="12" visibility="hidden"/>
+      <path class="dim" d="M120 200V222M459 200V222M120 214H459M120 214l7-3v6zM459 214l-7-3v6z"/>
+      <rect x="234" y="206" width="112" height="16" class="wf" style="fill:var(--bg)"/>
+      <text class="dt" x="290" y="218">4.5 m, 2 in line</text>
+    </svg>
+    <div class="ramp"><span>Line pressure</span><i id="hxRamp"></i></div>
+    </div>
+    <dl class="rd">
+      <div><dt>Time from closure start</dt><dd id="hxRdT">–</dd></div>
+      <div><dt>Valve angle</dt><dd id="hxRdA">–</dd></div>
+      <div><dt>Flow at valve</dt><dd id="hxRdM">–</dd></div>
+      <div><dt>Valve inlet</dt><dd id="hxRdP">–</dd></div>
+      <div><dt>Highest so far</dt><dd id="hxRdX">–</dd></div>
+      <div><dt>Upstream of valve</dt><dd id="hxRdS">–</dd></div>
+    </dl>
+    <div class="pl">
+      <button class="btn pri" type="button" id="hxPlay" aria-label="Play">Play</button>
+      <input type="range" id="hxTime" min="0" max="1000" value="0" step="1" aria-label="Time in the run">
+    </div>
+  </div></figure>
+</div></section>
+
+<!-- ============ 2. ABOUT (built 2026-12-05). One-off text, written here so it shows without script. Styles: site.css block 14 ============ -->
+<section class="band tint" id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="ab">
+    <div class="ab-txt">
+      <p>I'm a propulsion and fluid systems engineer with an M.Sc. in Aerospace Engineering from the Technion. At Letara, I was part of the propulsion team that took a CubeSat N₂O/HDPE hybrid propulsion system from engineering model to a qualified, delivered flight model. Along the way, I redesigned the feed system after tracing an ignition instability to the oxidizer feed with thermofluid modeling and root cause analysis.<br>I led the propulsion system qualification and acceptance campaign, the integration of the propulsion system to the flight model, and designed the propellant-loading GSE. I developed and experimentally validated an N₂O gas blowdown model, then presented as first author at AIAA SciTech 2026.</p>
+      <p>I extended this modeling and validation approach to cryogenics with loxsim, an independent project: a 1D transient two-phase simulator for LOX feed lines.<br>I documented its physics and numerical methods and developed the code with an AI coding assistant. I validated it against 12 reference cases, openly documenting discrepancies and limitations. I then used it to design a valve-closure schedule that limits the predicted surge peak to 44.5 bar, below the 54 bar limit. I’ll publish further case studies and development updates here.</p>
+    </div>
+    <dl class="ab-facts" aria-label="Quick facts">
+      <div><dt>Latest project</dt><dd><a href="#loxsim">loxsim</a>, an independently developed engineering tool for LOX feed-line simulation.</dd></div>
+      <div><dt>Education</dt><dd>M.Sc. and B.Sc. Aerospace Engineering, Technion</dd></div>
+      <div><dt>Based in</dt><dd>Haifa, Israel</dd></div>
+      <div><dt>Open to</dt><dd>Relocation<br>Learn new languages</dd></div>
+      <div><dt>Languages</dt><dd>Arabic (native), Hebrew (fluent), English (fluent), German (A1, Learning)</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<!-- ============ 3. EXPERIENCE (built 2026-12-05). Content in EXPERIENCE (data.js), rendering in site.js block "experience". Styles: site.css block 15 ============ -->
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="xp" id="xpList"></ol>
+  <p class="xp-foot">Research positions at the Technion (2021–2025) are listed under <a href="#research">Research</a>.</p>
+</div></section>
+
+<!-- ============ 4. PROJECTS (cards will be built from PROJECTS in data.js) ============ -->
+<section class="band tint" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <!-- ===== 4b. loxsim feature block (built 2026-12-05). Content in LOXSIM (data.js), behaviour in site.js block "loxsim" ===== -->
+  <article class="lx" id="loxsim" aria-labelledby="lxT">
+    <header class="lx-head">
+      <p class="lx-tag">Featured project · Personal · 2026</p>
+      <h3 id="lxT">loxsim</h3>
+      <p class="lx-sub">A transient two-phase simulator for cryogenic rocket feed lines</p>
+      <p class="lx-lead">An engineering tool for the fast events in a LOX feed line: water hammer, cavitation, vapor-cavity collapse, choked flow and tank pressurization. I wrote its physics and numerics documents and built the simulator with an AI coding assistant. I then used it to design how a rocket engine's main LOX valve should close and throttle.</p>
+      <dl class="proof">
+        <div><dt>12 checks</dt><dd>Against experiments and exact solutions: 9 pass, 1 partial, 2 fail.</dd></div>
+        <div><dt>12k Python lines</dt><dd>Modular simulation with independently configurable functions and physical models.</dd></div>
+        <div><dt>Case study result</dt><dd>Recommended valve shutdown in 30 ms and throttling of partial closing rather than PWM.</dd></div>
+      </dl>
+    </header>
+
+    <section class="lx-sec" aria-labelledby="lxCap">
+      <h3 id="lxCap">What it can do</h3>
+      <ul class="caps" id="lxCaps"></ul>
+      <p class="scope" id="lxScope"></p>
+    </section>
+
+    <section class="lx-sec" aria-labelledby="lxCs">
+      <h3 id="lxCs">Case studies</h3>
+      <p class="lx-lead lx-narrow">Engineering design questions answered with the tool, written as design reviews: recommendation and margin first, then the evidence.</p>
+      <div class="cs">
+        <div>
+          <p class="cs-n">Case study 1</p>
+          <h4 class="t" id="cs1T">Main LOX valve shutdown and throttling</h4>
+          <p class="s">Characterize the transient response of the LOX feedline in a 30 kN-class pressure-fed LOX/kerosene engine, evaluating main-valve shutdown timing and throttling through partial closure and pulse-width modulation (PWM).</p>
+          <ul id="cs1B"></ul>
+          <div class="cta">
+            <button class="btn pri" type="button" id="cs1Open">View more</button>
+            <a class="btn" href="case-study-1.html">Full report page</a>
+          </div>
+          <div class="cs-next"><p><b>Case study 2</b> · in preparation</p><p><b>Scope:</b> Model multiple engines sharing a LOX feed system and determine the minimum valve-closure time for shutting down one engine without extinguishing combustion in the others.</p><p><b>In progress:</b> Implementing injector flow, reaction mechanism, and combustion dynamics models.</p><a href="loxsim.html#case-2">Page</a></div>
+        </div>
+
+        <figure class="sheet lxd" id="lxDemo"><svg aria-hidden="true"></svg><div class="sheet-in">
+          <div class="sw" role="group" aria-label="Closure">
+            <button type="button" data-run="safe" aria-pressed="true">Recommended · 30 ms</button>
+            <button type="button" data-run="limit" aria-pressed="false">At the limit · 17.6 ms</button>
+            <button type="button" data-run="over" aria-pressed="false">Over the limit · 10 ms</button>
+          </div>
+          <p class="sw-info" id="lxInfo" aria-live="polite"></p>
+          <svg class="ld" viewBox="0 0 730 236" role="img" aria-labelledby="ldT">
+            <title id="ldT">Feed line of the case study: a LOX tank feeds a 4.5 m line through a calibration orifice and the main ball valve to the injector and chamber. The line is shaded by the simulated pressure at the time on the slider.</title>
+            <defs>
+              <pattern id="lxLiq" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hl" x1="0" y1="0" x2="0" y2="6"/></pattern>
+              <clipPath id="lxTank"><rect x="31" y="31" width="88" height="168" rx="44"/></clipPath>
+            </defs>
+            <!-- 1 tank -->
+            <g clip-path="url(#lxTank)"><rect x="30" y="86" width="90" height="114" fill="url(#lxLiq)"/></g>
+            <line class="ins" x1="31" y1="86" x2="119" y2="86" stroke-width="1.2"/>
+            <rect class="ins" x="30" y="30" width="90" height="170" rx="45"/>
+            <text class="tk" x="75" y="140">LOX</text>
+            <!-- 2 line: coloured segments are drawn by script into #lxPipe; walls on top -->
+            <g id="lxPipe"></g>
+            <path class="w" d="M117 165H628M117 177H628"/>
+            <!-- 3 calibration orifice -->
+            <path class="w" d="M500 156V167M500 175V186" stroke-width="3"/>
+            <!-- 4 main ball valve with actuator; the bar shows the ball angle -->
+            <path class="w wf" d="M549 159V183L565 171ZM581 159V183L565 171Z"/>
+            <circle class="w wf" cx="565" cy="171" r="7"/>
+            <line id="lxBall" class="ins" x1="558" y1="171" x2="572" y2="171"/>
+            <path class="w" d="M565 159V146"/>
+            <rect class="w wf" x="556" y="130" width="18" height="16"/>
+            <text class="sym" x="565" y="138">M</text>
+            <!-- 5 injector, 6 chamber and nozzle -->
+            <rect class="w wf" x="628" y="140" width="7" height="62"/>
+            <path class="w" d="M635 140H676L692 160L716 146M635 202H676L692 182L716 196"/>
+            <!-- vapor cavity marker, shown by script -->
+            <circle id="lxCav" class="cav" cx="532" cy="171" r="12" visibility="hidden"/>
+            <!-- dimension -->
+            <path class="dim" d="M120 200V222M629 200V222M120 214H629M120 214l7-3v6zM629 214l-7-3v6z"/>
+            <rect x="318" y="206" width="112" height="16" class="wf" style="fill:var(--bg)"/>
+            <text class="dt" x="374" y="218">4.5 m, 2 in line</text>
+            <!-- balloons -->
+            <g class="lead"><path d="M75 30V22M300 165V122M500 156V112M565 130V108M632 140V98M700 154V98"/></g>
+            <g class="bl">
+              <circle cx="75" cy="12" r="10"/><text x="75" y="12">1</text>
+              <circle cx="300" cy="112" r="10"/><text x="300" y="112">2</text>
+              <circle cx="500" cy="102" r="10"/><text x="500" y="102">3</text>
+              <circle cx="565" cy="98" r="10"/><text x="565" y="98">4</text>
+              <circle cx="632" cy="88" r="10"/><text x="632" y="88">5</text>
+              <circle cx="700" cy="88" r="10"/><text x="700" y="88">6</text>
+            </g>
+          </svg>
+          <div class="ramp"><span>Line pressure</span><i id="lxRamp"></i><span>15 bar or less → 49 bar target → 54 bar limit and above</span></div>
+          <dl class="rd" id="lxRd">
+            <div><dt>Time from closure start</dt><dd id="rdT">–</dd></div>
+            <div><dt>Valve angle</dt><dd id="rdA">–</dd></div>
+            <div><dt>Flow at valve</dt><dd id="rdM">–</dd></div>
+            <div><dt>Valve inlet</dt><dd id="rdP">–</dd></div>
+            <div><dt>Highest so far</dt><dd id="rdX">–</dd></div>
+            <div><dt>Upstream of valve</dt><dd id="rdS">–</dd></div>
+          </dl>
+          <div class="pl">
+            <button class="btn pri" type="button" id="lxPlay" aria-label="Play">Play</button>
+            <input type="range" id="lxTime" min="0" max="1000" value="0" step="1" aria-label="Time in the run">
+          </div>
+          <ul class="lg" aria-label="Trace key"><li>Valve inlet pressure</li><li class="mx">Highest anywhere upstream</li><li class="lim">54 bar limit</li><li class="tgt">49 bar target</li></ul>
+          <div class="trace" id="lxTrace" aria-hidden="true"><svg></svg></div>
+          <div class="figfoot">
+            <ol class="parts">
+              <li class="feed">Tank, 33 bar regulated, LOX at 90 K</li>
+              <li class="feed">Feed line, 2 in stainless, 4.5 m</li>
+              <li class="feed">Calibration orifice, sets the flow</li>
+              <li class="feed">Main LOX ball valve, 2 in full port</li>
+              <li>Injector, 5 bar drop</li>
+              <li>Chamber, 25 bar nominal</li>
+            </ol>
+            <div class="tb"><span><b>Drawing</b>LOX feed, case study 1</span><span><b>Scale</b>NTS</span><span><b>Data</b>loxsim runs</span></div>
+          </div>
+          <figcaption>Simulated with loxsim. The recommended run has the chamber pressure falling with the flow; the other two hold it at 25 bar. Time is slowed about 100 times.</figcaption>
+        </div></figure>
+      </div>
+    </section>
+
+    <section class="lx-sec" aria-labelledby="lxV">
+      <h3 id="lxV">Validation</h3>
+      <p class="lx-lead">Checked against published experiments, exact solutions and conservation laws, with acceptance limits set before each comparison and every fitted setting identified. Failures are shown in the same format as passes.<span style="display:block;margin-top:.6em"><span style="color:#e2531c">■</span> Each case number opens the validation’s full page report.</span><span style="display:block"><span style="color:#e2531c">■</span> Each playback button opens the simulator’s interactive viewer.</span></p>
+      <ul class="vkey"><li>Pass (9)</li><li class="partial">Partial (1)</li><li class="fail">Fail (2), outside the model's scope</li></ul>
+      <div id="lxVs"></div>
+      
+    </section>
+  </article>
+
+  <!-- ===== 4. Projects explorer (built 2026-12-05). Content in PROJECTS and PRESETS (data.js), behaviour in site.js block "projects". Styles: site.css block 16 ===== -->
+  <h3 class="lx-more" id="all-projects">All projects</h3>
+  <p class="pj-lead">Industry, research, university and personal work. Pick a role to see the projects that matter most for it, or filter by source and area. Each card opens a case study.</p>
+  <div class="pj-f">
+    <div class="pj-row"><span class="pj-lab" id="pjRoleL">Role</span><div class="filt" role="group" aria-labelledby="pjRoleL" id="pjRole"></div></div>
+    <div class="pj-row"><span class="pj-lab" id="pjSrcL">Source</span><div class="filt" role="group" aria-labelledby="pjSrcL" id="pjSrc"></div></div>
+    <div class="pj-row"><span class="pj-lab" id="pjAreaL">Area</span><div class="filt" role="group" aria-labelledby="pjAreaL" id="pjArea"></div></div>
+  </div>
+  <p class="pj-n" id="pjN" aria-live="polite"></p>
+  <ul class="pj-grid" id="pjGrid"></ul>
+</div></section>
+
+<!-- ============ 5. RESEARCH AND PUBLICATIONS (built 2026-12-05). Content in RESEARCH and PUBLICATIONS (data.js), rendering in site.js block "research" ============ -->
+<section class="band" id="research"><div class="wrap">
+  <h2>Research and publications</h2>
+  <p class="sec-lead">My research spans two Technion laboratories and Letara. At Technion, I built experimental setups and diagnostics. At Letara, I developed a model, designed and conducted experiments, and validated the model against test data. Each project led to a paper.</p>
+  <div class="rx-list" id="rxList"></div>
+
+  <h3 class="sub-h" id="publications">Publications</h3>
+  <ol class="pubs" id="pubList"></ol>
+</div></section>
+
+<!-- ============ 6. EDUCATION AND COURSEWORK (built 2026-12-05). Content in EDUCATION and COURSES (data.js), rendering in site.js block "education" ============ -->
+<section class="band tint" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="edu-left">
+      <div class="edu-deg" id="eduDeg"></div>
+    </div>
+    <div class="edu-crs">
+      <h3 class="sub-h">Course projects</h3>
+      <p class="edu-hl">What I built or studied in the courses that had a project. Open a course for the details.</p>
+      <ul class="crs" id="crsA"></ul>
+      <ul class="crs" id="crsMore" hidden></ul>
+      <button class="btn" type="button" id="crsBtn" aria-expanded="false" aria-controls="crsMore"></button>
+    </div>
+  </div>
+  <div class="rel">
+    <div class="rel-h"><h3>Relevant coursework</h3><span id="relN"></span></div>
+    <ol class="rel-l" id="relList"></ol>
+    <div class="rel-f"><button class="btn" type="button" id="relBtn" aria-expanded="false" aria-controls="relList"></button></div>
+  </div>
+</div></section>
+
+<!-- ============ 7. SKILLS AND TOOLS (cards built from SKILLS in data.js) ============ -->
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <p class="sk-lead">Grouped by discipline, each listed once. Open a group to see all of it.</p>
+  <div class="sk" id="skGrid"></div>
+</div></section>
+
+<!-- ============ 8. CONTACT (section 8) ============ -->
+<section class="band tint" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="sheet ct"><svg aria-hidden="true"></svg><div class="sheet-in">
+    <div class="ct-grid">
+      <div class="ct-main">
+        <p class="ct-k">Get in touch</p>
+        <p class="ct-lead">I'd like to hear about fluid systems, propulsion systems and CFD roles at launch vehicle, space propulsion and spaceplane companies, and about PhD positions in fluid dynamics and combustion.</p>
+        <a class="ct-mail" data-mailto href="mailto:rany_kabour@outlook.com"><span data-email>rany_kabour@outlook.com</span></a>
+        <div class="cta ct-cta">
+          <button class="btn pri" type="button" data-copy-email>Copy email</button>
+          <a class="btn" data-mailto href="mailto:rany_kabour@outlook.com">Write an email</a>
+          <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+          <a class="btn" href="mailto:rany_kabour@outlook.com?subject=Request%20for%20a%20recommendation%20letter&body=Hi%20Rany%2C%0A%0AI%20would%20be%20grateful%20if%20you%20could%20send%20me%20the%20recommendation%20letter.%0APurpose%3A%20%5BPhD%20application%2C%20job%20application%2C%20etc.%5D%0ADeadline%3A%20%5Bdate%5D%0A%0AThank%20you%2C%0A%5BYour%20name%5D">Request recommendation letter</a>
+        </div>
+        <p class="avail"><span>Open to relocation</span></p>
+      </div>
+      <dl class="ct-topics">
+        <dt>Good reasons to write</dt>
+        <dd><b>Fluid and feed systems</b>Pressurization, propellant feed, GSE, test and qualification</dd>
+        <dd><b>Propulsion systems</b>Hybrid and liquid systems, from model to flight hardware</dd>
+        <dd><b>CFD and analysis</b>Thermofluid modeling checked against test data</dd>
+        <dd><b>PhD positions</b>Fluid dynamics and combustion</dd>
+      </dl>
+    </div>
+    <div class="tb ct-tb"><span><b>Drawn</b>R. Kabour</span><span><b>Email</b><span data-email>rany_kabour@outlook.com</span></span><span><b>Based in</b>Haifa, Israel</span><span><b>Sheet</b>8 of 8</span></div>
+  </div></div>
+</div></section>
+
+</main>
+
+<!-- ============ FOOTER (section 0) ============ -->
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+
+<!-- Shared case-study pop-up and message line -->
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="db" id="db"></div>
+</dialog>
+<!-- loxsim playback pop-up: the simulator's viewer page for one run, framed (section 4b) -->
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback (1 to 3 MB)…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<!-- CV versions: every Download CV button opens this. The four options are placeholders for now. -->
+<dialog id="cvDlg" aria-labelledby="cvT">
+  <div class="dh"><div><p class="tag">Download CV</p><h3 id="cvT">Choose a version</h3></div><button class="x" id="cvX" type="button" aria-label="Close">×</button></div>
+  <div class="db"><ul class="cv-opts">
+    <li><button type="button" class="cv-opt">Fluid and Propulsion Systems</button></li>
+    <li><button type="button" class="cv-opt">Analysis and Modeling</button></li>
+    <li><button type="button" class="cv-opt">Test and Qualification</button></li>
+    <li><button type="button" class="cv-opt">Research</button></li>
+  </ul></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+/* Slower link scrolling: about 1.6 s with ease-in-out, so headings can be read on the way. Reduced motion jumps straight there. */
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.style.scrollBehavior = 'auto';
+  function ease(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+  function go(y){
+    if (still) { window.scrollTo(0, y); return; }
+    var y0 = window.pageYOffset, dy = y - y0, t0 = null, dur = 1600;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      window.scrollTo(0, y0 + dy * ease(p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    var top = el.getBoundingClientRect().top + window.pageYOffset - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);
+    history.pushState(null, '', a.getAttribute('href'));
+    go(top);
+  });
+})();
+</script>
+</body>
+</html>

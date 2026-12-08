@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOX valve shutdown and throttling – Rany Kabour</title>
+<!-- Page description, favicon and social preview image: added in section 10 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION BAR (section 0) ============ -->
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Rany Kabour</a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#education">Education</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn cv" href="Rany_Kabour_CV.pdf">Download CV</a>
+</div></header>
+
+<main id="main">
+<section class="band rep-head" id="report"><div class="wrap">
+  <p class="lx-tag"><a href="index.html#loxsim">← loxsim</a> · Case study 1 · design review</p>
+  <h1 class="rep-t">Main LOX valve shutdown and throttling of a 30 kN-class pressure-fed LOX engine</h1>
+  <p class="rep-sub">How fast the main oxidizer valve may close, how it should close, and how the engine should be throttled with it. A 1D two-fluid transient study with loxsim (CoolProp LOX, cavitation, unsteady friction), validated against published experiments.</p>
+  <p class="rep-meta">December 2026 · Part 1: shutdown · Part 2: throttling (open loop) · The engine is a class drawn from a survey, not a copy of any one engine.</p>
+  <nav class="scroll rep-nav" aria-label="Report sections"><a href="#recs">Recommendations</a><a href="#system">1 System</a><a href="#requirements">2 Requirements</a><a href="#shutdown">3 Shutdown</a><a href="#throttling">4 Throttling</a><a href="#limits">5 Limits</a><a href="#app-a">Assumptions</a><a href="#app-b">Playbacks</a><a href="#app-c">Model</a><a href="#refs">References</a></nav>
+</div></section>
+<section class="band rep-band"><div class="wrap"><article class="rep">
+<div class="decisions">
+<h2 id="recs">Recommendations for this review</h2>
+<div class="rec">
+<p><strong>1 · Shutdown.</strong> Snap the main valve from fully open (90°) to θ* = 31.3°, where the flow has fallen only 1 %, then close to flow stop (9°) in <strong>30 ms</strong> along a <strong>tuned ("valve stroking") table</strong>, tuned with the falling chamber pressure in the loop.</p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Margin</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak line pressure, engine (chamber pressure falls with flow)</td>
+<td><strong>44.5 bar</strong></td>
+</tr>
+<tr>
+<td>Peak if the chamber stayed at 25 bar (same table)</td>
+<td>46.5 bar</td>
+</tr>
+<tr>
+<td>Margin to the 54 bar line limit (1.5 × MEOP, ECSS-E-ST-32-02C)</td>
+<td><strong>7.5 bar (16 %)</strong>, on the worse of the two</td>
+</tr>
+<tr>
+<td>Margin to the 49 bar design target (limit less 10 % model margin)</td>
+<td>2.5 bar</td>
+</tr>
+<tr>
+<td>Vapor cavity upstream of the valve</td>
+<td>none (lowest 22 bar)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="rec">
+<p><strong>2 · Throttling.</strong> Hold the valve at a <strong>proportional opening</strong>; make every move along a tuned table at the shutdown's stroke rate (30 ms for the full active range, scaled to the angle covered). <strong>Do not pulse the valve.</strong></p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settled flow and injector pressure, levels 90, 50, 25, 10 %</td>
+<td>within <strong>±0.02 %</strong> (rule ±5 %)</td>
+</tr>
+<tr>
+<td>Worst peak (throttle to 10 % and back)</td>
+<td><strong>39.3 bar</strong>, 14.7 bar under the limit</td>
+</tr>
+<tr>
+<td>Delivered mass against the steady prediction</td>
+<td>within 0.1 % (rule 2 %)</td>
+</tr>
+<tr>
+<td>Pulsing (PWM)</td>
+<td>fails: 11 of 15 planned cells impossible with a 30 ms stroke; the runs put the chamber out every cycle; even two-level pulsing swings ±17 %</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>Needed from the hardware.</strong> About <strong>±0.15° valve positioning</strong> to hold ±5 % flow at half throttle, and a regulator band at or below about 35 bar at shutdown (or the 50 ms table when the tank is high). Both are open points (section 5).</p>
+</div>
+<div class="companion">
+<p><strong>Interactive playbacks.</strong> Five runs open in the simulator’s own playback viewer from the ▶ buttons next to the figures and in Appendix B: the line coloured by pressure, void or flow, with traces and the valve command.</p>
+</div>
+<h2 id="system">1 · The system</h2>
+<p><strong>Why this engine.</strong> The model has no turbopump yet, so the study picks the engine type it covers end to end with validated physics: a <strong>pressure-fed</strong> LOX engine, where the tank pushes the oxidizer through the line, an orifice, the main valve and the injector. A short survey of pressure-fed LOX engines in development (for example PLD Space TEPREL-B and Copenhagen Suborbitals BPM100) puts the class at about 30 kN. The study takes the published class values and completes the rest with typical values. No single engine is copied, and every value that is not published is labelled <em>assumed</em>.</p>
+<figure class="sheet lxd rschem"><svg aria-hidden="true"></svg><div class="sheet-in">
+<svg class="ld" viewBox="0 0 730 236" role="img" aria-labelledby="csT"><title id="csT">Feed system as modelled: tank, 3.7 m of line, calibration orifice, 0.3 m, main ball valve, 0.5 m, injector and chamber.</title>
+<defs><pattern id="csLiq" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hl" x1="0" y1="0" x2="0" y2="6"/></pattern><clipPath id="csTank"><rect x="31" y="31" width="88" height="168" rx="44"/></clipPath></defs>
+<g clip-path="url(#csTank)"><rect x="30" y="86" width="90" height="114" fill="url(#csLiq)"/></g>
+<line class="ins" x1="31" y1="86" x2="119" y2="86" stroke-width="1.2"/><rect class="ins" x="30" y="30" width="90" height="170" rx="45"/><text class="tk" x="75" y="140">LOX</text>
+<rect class="pipefill" x="117" y="165.5" width="511" height="11"/>
+<path class="w" d="M117 165H628M117 177H628"/><path class="w" d="M500 156V167M500 175V186" stroke-width="3"/>
+<path class="w wf" d="M549 159V183L565 171ZM581 159V183L565 171Z"/><circle class="w wf" cx="565" cy="171" r="7"/><line class="ins" x1="558" y1="171" x2="572" y2="171"/>
+<path class="w" d="M565 159V146"/><rect class="w wf" x="556" y="130" width="18" height="16"/><text class="sym" x="565" y="138">M</text>
+<rect class="w wf" x="628" y="140" width="7" height="62"/><path class="w" d="M635 140H676L692 160L716 146M635 202H676L692 182L716 196"/>
+<path class="dim" d="M120 200V222M500 192V222M565 192V222M629 200V222M120 214H629"/>
+<text class="dt" x="310" y="210">3.7 m</text><text class="dt" x="532" y="210">0.3</text><text class="dt" x="597" y="210">0.5</text>
+<g class="lead"><path d="M75 30V22M300 165V122M500 156V112M565 130V108M632 140V98M700 154V98"/></g>
+<g class="bl"><circle cx="75" cy="12" r="10"/><text x="75" y="12">1</text><circle cx="300" cy="112" r="10"/><text x="300" y="112">2</text><circle cx="500" cy="102" r="10"/><text x="500" y="102">3</text><circle cx="565" cy="98" r="10"/><text x="565" y="98">4</text><circle cx="632" cy="88" r="10"/><text x="632" y="88">5</text><circle cx="700" cy="88" r="10"/><text x="700" y="88">6</text></g>
+</svg>
+<div class="figfoot"><ol class="parts">
+<li class="feed">LOX tank, 33 bar regulated, MEOP 36 bar, 90 K</li>
+<li class="feed">Line, 2 in × 0.065 in 316 SS, 47.5 mm bore; 8.2 kg/s, 4.0 m/s</li>
+<li class="feed">Calibration orifice, 23.7 mm, 2.8 bar</li>
+<li class="feed">Main valve, 2 in full-port ball, Cv 500 open, θ* = 31.3°</li>
+<li>Injector, 20.8 mm, 5 bar drop</li>
+<li>Chamber, 25 bar</li>
+</ol><div class="tb"><span><b>Drawing</b>Feed system as modelled</span><span><b>Scale</b>NTS</span><span><b>Line</b>4.5 m</span></div></div>
+<figcaption>Total line 4.5 m; wave speed 863 m/s, one wave round trip 2L/a = 10.4 ms.</figcaption>
+</div></figure>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td>30 kN sea level, pressure-fed, LOX / kerosene</td>
+<td>class (survey)</td>
+</tr>
+<tr>
+<td>LOX flow</td>
+<td>8.20 kg/s</td>
+<td>assumed (Isp ~260 s, O/F 2.3)</td>
+</tr>
+<tr>
+<td>Chamber pressure</td>
+<td>25 bar; falls with the LOX flow, Pc = 1 + 24 m/m₀ bar</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>Injector</td>
+<td>one orifice, 20.8 mm, C_D 0.7, 5.0 bar drop (20 %)</td>
+<td>assumed, sized in the model</td>
+</tr>
+<tr>
+<td>Tank</td>
+<td>33 bar regulated, MEOP 36 bar; LOX at 90 K, vapor pressure 0.99 bar</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>2 in × 0.065 in 316 stainless, 47.5 mm bore, 4.5 m</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>Calibration orifice</td>
+<td>23.7 mm, C_D 0.61, 2.8 bar</td>
+<td>sized in the model</td>
+</tr>
+<tr>
+<td>Main valve</td>
+<td>2 in full-port ball valve, 90° stroke; Cv and F_L against rotation from Bray TB-1006 (Cv 500 fully open, no flow below 9°)</td>
+<td>published curve</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The valve is a stand-in, on purpose.</strong> Cryogenic LOX ball valves (for example Emerson AEV 2XC, rated to −254 °C and listed for liquid oxygen) use the same full-port ball but publish no Cv curve. Bray, a major valve maker, publishes Cv and the pressure-recovery factor F_L against rotation for its 2 in full-port ball, so that curve stands in as the characteristic. θ*, the active range and the tables move with the real valve's curve; the method carries over unchanged.</p>
+<p><strong>Steady state in the model.</strong> 8.1997 kg/s; tank 33.00 bar, valve inlet 30.02 bar, injector inlet 30.00 bar, chamber 25.00 bar. The orifice and injector take 7.8 of the 8 bar; the open valve takes 0.005 bar. An instant closure would add ρ a v = 40 bar and reach about 70 bar.</p>
+<h2 id="requirements">2 · Requirements, and how far the model is trusted</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line maximum design pressure (MDP), surges included</td>
+<td><strong>54 bar</strong> = 1.5 × MEOP</td>
+<td>ECSS-E-ST-32-02C (water hammer counts in MDP)</td>
+</tr>
+<tr>
+<td>Design target</td>
+<td><strong>49 bar</strong> = limit less a 10 % model margin</td>
+<td>this study (box below)</td>
+</tr>
+<tr>
+<td>Vapor in the line</td>
+<td>none upstream of the valve; none downstream while the chamber runs (Pc above 10 % of nominal)</td>
+<td>this study</td>
+</tr>
+<tr>
+<td>Throttling</td>
+<td>flow and injector pressure within ±5 % of their mean once settled; peak under 49 bar; delivered mass within 2 % of the steady prediction</td>
+<td>this study</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box">
+<p><strong>Model margin: the limits are known and designed around.</strong> The 10 % margin under the limit covers what the validation campaign measured: the pressure peak after column separation is 3 % low (Adelaide column-separation experiment), the first surge is up to 6 % off, on the high side (DLR liquid-nitrogen fluid-hammer tests), and the model is 1D (no fluid-structure interaction, no 3D flow inside the valve). Where the model is less certain the study says so and keeps the decision away from it: collapse peaks after column separation are reported as an upper bound, and no recommendation rests on them. Every run uses 5 cm cells, Courant number 1, θ-scheme 0.6, the cavitation regimes and Vardy–Brown unsteady friction; the recommended closure is re-run on a 2.5 cm grid and with ten times less free gas (peak within 0.1 %).</p>
+</div>
+<h2 id="shutdown">3 · Part 1: shutdown</h2>
+<div class="recbox">
+<p><strong>Recommendation.</strong> Snap 90° → θ* (no flow change), then the tuned 30 ms table to flow stop. <strong>44.5 bar peak, 7.5 bar (16 %) under the 54 bar limit, no cavity.</strong> The same 30 ms at a constant valve rate (after the snap) peaks at 64 bar; a plain constant-rate close from 90° tears the column off the valve at every closure time up to 75 ms. The tuned law halves the shutdown time for the same margin (about 24 ms against 60 ms to reach the 49 bar target).</p>
+</div>
+<h3 id="s31">3.1 · Where the valve starts to matter: θ*</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig1_active_range.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig1_active_range.png" alt="Figure 1: steady flow against valve angle; the flow falls 1 % at 31.3° and stops at 9°" loading="lazy"></a></figure>
+
+<p>A fully open ball valve takes almost nothing, so closing it changes nothing until its loss becomes comparable with the orifice and injector. The steady flow has fallen only <strong>1 % at θ* = 31.3°</strong> (Cv 78, 0.16 bar across the valve): the first 59° of the stroke are dead stroke. From here on <strong>θ* is the new 100 %</strong> and 9° (Bray's ball stops passing flow) is 0 %; every closure time T is measured from θ* to flow stop, and the plots carry the true angle as a second axis.</p>
+<h3 id="s32">3.2 · Closure law and closure time</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig2_closure_sweep.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig2_closure_sweep.png" alt="Figure 2: peak pressure against closure time for the linear and tuned laws" loading="lazy"></a></figure>
+
+<p>Ten closure times from 1 to 150 ms, two laws. <strong>Linear in angle</strong> barely moves the flow in the first half of the stroke and stops it in the last few degrees: under 49 bar only from about 60 ms, cavity at 20 ms and faster. <strong>Tuned (valve stroking)</strong> inverts the steady flow curve so that the flow falls linearly, m(t) = m₀ (1 − t/T), then corrects the table from the run (the run's own valve pressure drop replaces the steady one) until the simulated flow is within 5 % of the line: 51.2 bar at 20 ms, <strong>46.6 bar at 30 ms</strong>, 40.2 bar at 50 ms.</p>
+<div class="box">
+<p><strong>Why the tuned law wins.</strong> For closures slower than one wave round trip (2L/a = 10.4 ms) the surge follows the column's deceleration, ΔP ≈ ρ L dv/dt. A constant flow drop keeps the deceleration constant, which gives the lowest peak for a given closure time (Streeter 1963; Wylie &amp; Streeter). Faster than 2L/a no law helps: at 10 ms and below both laws separate the column.</p>
+</div>
+<figure class="rf"><a href="assets/img/loxsim/fig2b_method_comparison.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig2b_method_comparison.png" alt="Figure 2b: closure-method comparison at equal closure time" loading="lazy"></a></figure>
+
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>T (ms)</th>
+<th>Linear from 90°</th>
+<th>Snap to θ*, then linear</th>
+<th>Tuned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>113.9 bar, cavity</td>
+<td>128.1 bar, cavity</td>
+<td>51.2 bar</td>
+</tr>
+<tr>
+<td>30</td>
+<td>118.4 bar, cavity</td>
+<td>64.1 bar</td>
+<td><strong>46.6 bar</strong></td>
+</tr>
+<tr>
+<td>50</td>
+<td>143.5 bar, cavity</td>
+<td>52.5 bar</td>
+<td>40.2 bar</td>
+</tr>
+<tr>
+<td>100</td>
+<td>65.6 bar</td>
+<td>40.8 bar</td>
+<td>35.5 bar</td>
+</tr>
+<tr>
+<td>150</td>
+<td>57.0 bar</td>
+<td>37.5 bar</td>
+<td>34.4 bar</td>
+</tr>
+</tbody>
+</table></div>
+<p>The plain close from 90° spends 72 % of its time in the dead stroke; its peak column deceleration is 7 to 12 times the tuned law's. Snapping to θ* fixes the wasted stroke, the tuned law fixes the shape.</p>
+<h3 id="s33">3.3 · Safe, at the limit, over the limit</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig3_showcase_closures.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig3_showcase_closures.png" alt="Figure 3: three tuned closures, safe, at the limit and over the limit" loading="lazy"></a></figure><div class="pbs pbrow"><button type="button" class="pbb" data-src="demos/case-study/b1_closure_safe.html" data-tag="Case study 1 · playback B1" data-title="Safe shutdown: tuned, 30 ms, 46.6 bar">B1 · Safe shutdown: tuned, 30 ms, 46.6 bar</button><button type="button" class="pbb" data-src="demos/case-study/b2_closure_at_limit.html" data-tag="Case study 1 · playback B2" data-title="Shutdown at the limit: tuned, 17.6 ms, 54.3 bar">B2 · Shutdown at the limit: tuned, 17.6 ms, 54.3 bar</button><button type="button" class="pbb" data-src="demos/case-study/b3_closure_over_limit.html" data-tag="Case study 1 · playback B3" data-title="Shutdown over the limit: tuned, 10 ms, column separation">B3 · Shutdown over the limit: tuned, 10 ms, column separation</button></div>
+
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Tuned closure</th>
+<th>T</th>
+<th>Peak</th>
+<th>Cavity</th>
+<th>Playback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safe (the stroke used in Part 2)</td>
+<td>30 ms</td>
+<td>46.6 bar</td>
+<td>no</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b1_closure_safe.html" data-tag="Case study 1 · playback B1" data-title="Safe shutdown: tuned, 30 ms, 46.6 bar">B1</button></td>
+</tr>
+<tr>
+<td>At the limit</td>
+<td>17.6 ms</td>
+<td>54.3 bar</td>
+<td>no</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b2_closure_at_limit.html" data-tag="Case study 1 · playback B2" data-title="Shutdown at the limit: tuned, 17.6 ms, 54.3 bar">B2</button></td>
+</tr>
+<tr>
+<td>Over the limit</td>
+<td>10 ms</td>
+<td>71 bar first surge, then column separation; collapse spikes 77 bar at the valve, 123.6 bar line maximum (upper bound)</td>
+<td>yes</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b3_closure_over_limit.html" data-tag="Case study 1 · playback B3" data-title="Shutdown over the limit: tuned, 10 ms, column separation">B3</button></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s34">3.4 · Calibration orifice or cavitating venturi?</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig4_orifice_vs_venturi.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig4_orifice_vs_venturi.png" alt="Figure 4: calibration orifice against a cavitating venturi" loading="lazy"></a></figure>
+
+<p>A cavitating venturi sets the flow only while choked, which needs the tank 4 bar higher (37 bar, MEOP 40, own limit 60 bar). At the recommended stroke it <strong>buys no surge reduction</strong>: it un-chokes as soon as the valve side rises 1.4 bar, and the surge above tank pressure is the same (13.6 bar orifice, 13.2 bar venturi). Its better margin to its own limit comes only from the higher MEOP, paid for in tank mass, pressurant and a 6.8 bar permanent loss (orifice 2.8 bar). It does keep the column together in a 10 ms close (74.8 bar, no cavity), so it is a candidate for an emergency close, not for the nominal shutdown. <strong>Keep the orifice.</strong></p>
+<h3 id="s35">3.5 · Sensitivity</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig5_sensitivity.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig5_sensitivity.png" alt="Figure 5: sensitivity of the 30 ms table to tank pressure, line length and LOX temperature" loading="lazy"></a></figure>
+
+<p>The 30 ms table run unchanged with one parameter moved at a time (chamber held at 25 bar). No variant forms a cavity. The only one over the 49 bar target is the <strong>tank at MEOP (36 bar): 52.2 bar</strong>, under the limit but inside the model margin. The 50 ms table brings it to 45.0 bar, so either the regulator band stays at or below about 35 bar at shutdown, or the controller uses the 50 ms table when the tank is high.</p>
+<h3 id="s36">3.6 · The chamber pressure falls with the flow</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig7_falling_chamber.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig7_falling_chamber.png" alt="Figure 7: closures with the chamber pressure falling with the flow" loading="lazy"></a></figure>
+
+<p>With the fuel valve tracking the LOX valve (constant mixture ratio and c*, assumed) the chamber pressure falls with the LOX flow. A table tuned against a fixed chamber is then <strong>not tuned for the engine</strong>: the valve sees a larger drop, passes more than the flow line, and stops the flow late (<strong>57.5 bar</strong> at 30 ms, over the limit). Re-tuned with the falling chamber in the loop it gives <strong>44.5 bar</strong>: this is the recommended table. The 0.5 m between valve and injector boils only once Pc is below 2.1 bar, in the last 5 % of the closure, which the cavity rule allows.</p>
+<h3 id="s37">3.7 · Recommended schedule and its margin</h3>
+<figure class="rf short"><a href="assets/img/loxsim/out6_recommended_schedule.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/out6_recommended_schedule.png" alt="Output 6: the recommended valve schedule and its pressure trace" loading="lazy"></a></figure>
+
+<p>The valve snaps from 90° to θ* at t = 0 and seats (0°) after flow stop. The full 201-point table is in the case study record.</p>
+<div class="cols">
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>t (ms)</th>
+<th>Angle</th>
+<th>Opening</th>
+<th>Target flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>31.32°</td>
+<td>100.0 %</td>
+<td>8.20 kg/s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>16.63°</td>
+<td>34.2 %</td>
+<td>7.38 kg/s</td>
+</tr>
+<tr>
+<td>6</td>
+<td>14.44°</td>
+<td>24.4 %</td>
+<td>6.56 kg/s</td>
+</tr>
+<tr>
+<td>9</td>
+<td>13.39°</td>
+<td>19.7 %</td>
+<td>5.74 kg/s</td>
+</tr>
+<tr>
+<td>12</td>
+<td>12.80°</td>
+<td>17.0 %</td>
+<td>4.92 kg/s</td>
+</tr>
+<tr>
+<td>15</td>
+<td>12.41°</td>
+<td>15.3 %</td>
+<td>4.10 kg/s</td>
+</tr>
+<tr>
+<td>18</td>
+<td>12.07°</td>
+<td>13.7 %</td>
+<td>3.28 kg/s</td>
+</tr>
+<tr>
+<td>21</td>
+<td>11.63°</td>
+<td>11.8 %</td>
+<td>2.46 kg/s</td>
+</tr>
+<tr>
+<td>24</td>
+<td>11.07°</td>
+<td>9.3 %</td>
+<td>1.64 kg/s</td>
+</tr>
+<tr>
+<td>27</td>
+<td>10.41°</td>
+<td>6.3 %</td>
+<td>0.82 kg/s</td>
+</tr>
+<tr>
+<td>30</td>
+<td>9.00°</td>
+<td>0.0 %</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Peak</th>
+<th>Lowest upstream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Study settings (5 cm, free gas 1e-6), falling chamber</td>
+<td><strong>44.52 bar</strong></td>
+<td>22.3 bar</td>
+</tr>
+<tr>
+<td>2.5 cm cells</td>
+<td>44.56 bar (+0.1 %)</td>
+<td>22.1 bar</td>
+</tr>
+<tr>
+<td>Free gas 1e-7</td>
+<td>44.52 bar (0.0 %)</td>
+<td>22.3 bar</td>
+</tr>
+<tr>
+<td>Chamber held at 25 bar</td>
+<td>46.53 bar</td>
+<td>27.0 bar</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="throttling">4 · Part 2: throttling (open loop)</h2>
+<div class="recbox">
+<p><strong>Recommendation.</strong> Throttle by holding a proportional opening; every move along a tuned table at the shutdown's stroke rate. All four levels meet every rule with a wide margin (ripple under 0.02 %, worst peak 39.3 bar, mass within 0.1 %). <strong>Do not pulse the valve: it fails by physics, not tuning.</strong> A 30 ms stroke makes 11 of 15 planned PWM cells impossible; the three that were run put the chamber out for 24 to 125 ms of every cycle and hit the line with a 44.6 bar surge on every close (300 to 600 a minute). Keeping the chamber within ±5 % would need a pulse period under 0.3 ms.</p>
+</div>
+<p><strong>What changed from Part 1.</strong> The chamber pressure now follows the flow the run produces (same law, with a first-order fill and drain lag τ = L* c*/(R T_c) = 1.5 ms, assumed), because a pulsed valve has no target flow to build a table from. A partial move takes 30 ms × Δθ / 22.3° along the tuned law, so no move decelerates the column harder than the recommended shutdown. We command the opening and let the flow respond; nothing imposes the flow.</p>
+<h3 id="s41">4.1 · The levels with the engine's chamber</h3>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Angle</th>
+<th>Flow, chamber held</th>
+<th><strong>Flow, engine</strong></th>
+<th>Chamber</th>
+<th>Valve drop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90 %</td>
+<td>29.1°</td>
+<td>98.6 %</td>
+<td><strong>99.4 %</strong></td>
+<td>24.9 bar</td>
+<td>0.23 bar</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>20.2°</td>
+<td>89 %</td>
+<td><strong>95.3 %</strong></td>
+<td>23.9 bar</td>
+<td>1.9 bar</td>
+</tr>
+<tr>
+<td>25 %</td>
+<td>14.6°</td>
+<td>54 %</td>
+<td><strong>72.8 %</strong></td>
+<td>18.5 bar</td>
+<td>10.3 bar</td>
+</tr>
+<tr>
+<td>10 %</td>
+<td>11.2°</td>
+<td>12 %</td>
+<td><strong>21.9 %</strong></td>
+<td>6.3 bar</td>
+<td>26.4 bar</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box">
+<p><strong>Design note: positioning accuracy is the real cost of throttling with this valve.</strong> Most of the flow change sits between 11° and 16°. Half flow is at 12.8°, where the flow moves about 17 % of nominal per degree, so ±5 % of flow at mid throttle takes about <strong>±0.15°</strong> of valve positioning: a requirement on the actuator and its position feedback. A characterized (V-port) ball would spread the same flow change over more angle. At 10 % the valve takes 26 bar, close to its choking drop (about 27 bar), so throttling below about 20 % flow runs on a cavitating seat.</p>
+</div>
+<h3 id="s42">4.2 · Proportional throttling: 100 % → level → 100 %</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig9_proportional_throttling.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig9_proportional_throttling.png" alt="Figure 9: proportional throttling to four levels and back" loading="lazy"></a></figure><div class="pbs pbrow"><button type="button" class="pbb" data-src="demos/case-study/b4_throttle_25pct.html" data-tag="Case study 1 · playback B4" data-title="Proportional throttle to 25 % and back">B4 · Proportional throttle to 25 % and back</button></div>
+
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Settled flow</th>
+<th>vs steady</th>
+<th>Ripple</th>
+<th>Into ±5 %</th>
+<th>Peak</th>
+<th>Lowest upstream</th>
+<th>Mass error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90 %</td>
+<td>99.4 %</td>
+<td>0.00 %</td>
+<td>&lt; 0.001 %</td>
+<td>0 ms</td>
+<td>32.9 bar</td>
+<td>30.0 bar</td>
+<td>0.00 %</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>95.3 %</td>
+<td>0.00 %</td>
+<td>&lt; 0.001 %</td>
+<td>0 ms</td>
+<td>33.3 bar</td>
+<td>29.6 bar</td>
+<td>0.00 %</td>
+</tr>
+<tr>
+<td>25 %</td>
+<td>72.8 %</td>
+<td>0.00 %</td>
+<td>0.006 %</td>
+<td>0 ms</td>
+<td>35.2 bar</td>
+<td>28.3 bar</td>
+<td>−0.01 %</td>
+</tr>
+<tr>
+<td>10 %</td>
+<td>21.9 %</td>
+<td>+0.13 %</td>
+<td>0.01 %</td>
+<td>11 ms</td>
+<td><strong>39.3 bar</strong></td>
+<td>25.0 bar</td>
+<td>−0.07 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>The flow lands on the steady prediction as the move ends. Only the 10 % move, which stops 78 % of the flow, makes the column ring: a 7.3 % dip for one wave round trip, inside ±5 % 11 ms after the move. The peak grows with how much flow is stopped, and stays under the shutdown's 44.5 bar. No boiling anywhere while the chamber runs.</p>
+<h3 id="s43">4.3 · Pulsed throttling (PWM), screened before it was run</h3>
+<p>The first plan was the whole grid: 5, 10 and 25 Hz × duty 5, 10, 25, 50 and 75 %, 15 runs, valve moving at the safe stroke. Part 1 had already shown it would not work out, so the grid was screened first at zero cost, three cells were run to see what actually happens, and the rest were to be ruled out if those runs gave bad results. That is the order here.</p>
+<figure class="rf"><a href="assets/img/loxsim/fig12_pwm_feasibility_map.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig12_pwm_feasibility_map.png" alt="Figure 12: feasibility map of the planned pulse-width cells" loading="lazy"></a></figure>
+
+<p><strong>Step 1, zero-cost screen.</strong> The open and the shut part of each cycle must each hold one 30 ms stroke, so a cycle lasts at least 60 ms (about 17 Hz). <strong>11 of 15 cells cannot be done</strong>, each with its reason above. Hand numbers before any run: the chamber drains with τ = 1.5 ms and is below 10 % of nominal about 4 ms after the flow stops, so every shut phase (50 to 150 ms) puts it out; the column needs about 26 ms (ρ L v / 8 bar) to speed up again.</p>
+<p><strong>Step 2, three runs:</strong> 5 Hz at 50 % (the cleanest pulse), 5 Hz at 25 % (the deepest drain) and 10 Hz at 50 % (the fastest the valve can make), five periods each.</p>
+<figure class="rf"><a href="assets/img/loxsim/fig10_pulsed_traces.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig10_pulsed_traces.png" alt="Figure 10: traces of the pulsed runs" loading="lazy"></a></figure><div class="pbs pbrow"><button type="button" class="pbb" data-src="demos/case-study/b5_pulse_onoff_5hz_50pct.html" data-tag="Case study 1 · playback B5" data-title="On/off pulsing, 5 Hz, 50 %">B5 · On/off pulsing, 5 Hz, 50 %</button></div>
+
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Mean flow</th>
+<th>Flow range</th>
+<th>Chamber</th>
+<th>Chamber out (&lt; 2.5 bar)</th>
+<th>Peak, every close</th>
+<th>Mass error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Hz, 50 %</td>
+<td>48 %</td>
+<td>0 to 101 %</td>
+<td>1.0 to 25.1 bar</td>
+<td>74 ms per cycle</td>
+<td>44.6 bar</td>
+<td>−0.7 %</td>
+</tr>
+<tr>
+<td>5 Hz, 25 %</td>
+<td>23 %</td>
+<td>0 to 101 %</td>
+<td>1.0 to 25.1 bar</td>
+<td>125 ms per cycle</td>
+<td>44.5 bar</td>
+<td>−1.0 %</td>
+</tr>
+<tr>
+<td>10 Hz, 50 %</td>
+<td>46 %</td>
+<td>0 to 101 %</td>
+<td>1.0 to 25.1 bar</td>
+<td>24 ms per cycle</td>
+<td>44.6 bar</td>
+<td>−1.4 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>±5 % fails by a factor of 20 or more.</strong> Each pulse is a full shutdown and restart.</li>
+<li><strong>The chamber goes out every cycle,</strong> and every opening is a re-ignition into a feed line that has boiled for 20 to 122 ms: a hard-start risk 5 to 10 times a second.</li>
+<li><strong>Every close is a full shutdown surge</strong> (44.6 bar, inside the target), but 300 to 600 times a minute, cycling the line between about 16 to 23 bar and 44.6 bar: a fatigue question for line, valve and seals.</li>
+<li><strong>The mean flow is right</strong> (mass within 1.4 %): pulsing fails on smoothness and on the engine, not on mass. The same 48 % mean is available steadily at 17 % of the active range (12.8°).</li>
+</ul>
+<p><strong>Step 3, the gate.</strong> All three failed as expected; none surprised. <strong>5 Hz at 75 % is ruled out without a run</strong>: its 50 ms shut phase is still 33 times the chamber's drain time.</p>
+<p><strong>Step 4, the best case for pulsing:</strong> two levels, 100 % ↔ 25 % of the active range (99.6 % ↔ 72.8 % flow) at 5 Hz and 50 %. The chamber stays lit (18.3 to 25.0 bar), nothing boils, the peak is 35.2 bar, the mass is exact, and <strong>the flow still swings ±17 %</strong> (injector pressure ±18 %). The swing is set by the step between the levels, not the pulse rate: getting under ±5 % needs two levels within about 10 % flow of each other, which is proportional throttling with a dither.</p>
+<h3 id="s44">4.4 · Every run side by side</h3>
+<figure class="rf"><a href="assets/img/loxsim/fig11_swing_and_peak.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig11_swing_and_peak.png" alt="Figure 11: flow swing and peak pressure of every Part 2 run" loading="lazy"></a></figure>
+
+<figure class="rf narrow"><a href="assets/img/loxsim/fig13_delivered_mass.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/img/loxsim/fig13_delivered_mass.png" alt="Figure 13: delivered mass against the steady prediction" loading="lazy"></a></figure>
+
+<div class="box">
+<p><strong>Why proportional throttling, in one paragraph.</strong> The line is a 4.5 m column of LOX pushed by only 8 bar. It needs about 26 ms to change speed, and its surge follows how hard it is decelerated. A proportional opening asks the column for one gentle change of speed per command, and the tuned table makes that change at constant deceleration, so the flow arrives as the move ends with nothing left to ring. Pulsing asks for a full stop and restart every cycle, which a chamber that drains in a few milliseconds cannot smooth. The 30 ms stroke that keeps the surge under the target is exactly what makes a fast enough pulse impossible.</p>
+</div>
+<h2 id="limits">5 · Limits of the study, and open points</h2>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Effect on the conclusions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valve characteristic: Bray's industrial curve stands in for a LOX valve</td>
+<td>θ*, the active range and the tables move with the real curve; the method (sweep, θ*, invert, correct) carries over</td>
+</tr>
+<tr>
+<td>Valve dynamics: the angle table is followed exactly (no actuator lag or backlash)</td>
+<td>a real controller needs the table plus a stroke-rate margin; ±0.15° is the positioning requirement</td>
+</tr>
+<tr>
+<td>Chamber: Pc follows the LOX flow with a first-order lag; no combustion dynamics or re-ignition</td>
+<td>optimistic for pulsing, so the case against pulsing only gets stronger</td>
+</tr>
+<tr>
+<td>Collapse peaks after column separation: upper bound (θ-scheme ringing)</td>
+<td>every such closure already fails the cavity rule; no decision rests on them</td>
+</tr>
+<tr>
+<td>Open loop: no flow or chamber-pressure controller</td>
+<td>levels land within 0.13 % of the steady prediction; a slow outer loop would only trim</td>
+</tr>
+<tr>
+<td>1D, no fluid-structure interaction</td>
+<td>covered by the 10 % model margin (section 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Open points for the next review.</strong></p>
+<ol>
+<li><strong>Tank at MEOP:</strong> 52.2 bar with the 30 ms table, inside the model margin. Either keep the regulator band at or below about 35 bar at shutdown, or switch to the 50 ms table (45.0 bar) when the tank is high.</li>
+<li><strong>Valve positioning:</strong> ±0.15° at mid throttle with this ball; a V-port ball would ease it. The real valve's Cv curve replaces Bray's and the tables are re-derived with the same scripts.</li>
+<li><strong>Emergency close:</strong> the cavitating venturi keeps the column together in a 10 ms close; worth a separate failure-case study.</li>
+</ol>
+<h2 id="app-a">Appendix A · Assumptions</h2>
+<p>Every value not taken from a publication, in one place.</p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Value</th>
+<th>Why it is reasonable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specific impulse, mixture ratio</td>
+<td>Isp ~260 s, O/F 2.3</td>
+<td>typical for sea-level LOX / kerosene at 25 bar</td>
+</tr>
+<tr>
+<td>LOX flow</td>
+<td>8.20 kg/s</td>
+<td>from 30 kN, Isp and O/F</td>
+</tr>
+<tr>
+<td>Chamber pressure</td>
+<td>25 bar</td>
+<td>typical for pressure-fed engines of this class</td>
+</tr>
+<tr>
+<td>Injector drop</td>
+<td>5 bar, 20 % of Pc</td>
+<td>common stiffness rule for combustion stability</td>
+</tr>
+<tr>
+<td>Tank</td>
+<td>33 bar regulated, MEOP 36 bar</td>
+<td>chamber + injector + valve + orifice + friction, with regulator band</td>
+</tr>
+<tr>
+<td>LOX temperature</td>
+<td>90 K (vapor pressure 0.99 bar)</td>
+<td>normal-boiling LOX shortly after loading</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>2 in × 0.065 in 316 SS, 4.5 m, about 4 m/s</td>
+<td>standard tube; velocity in the usual 3 to 6 m/s range</td>
+</tr>
+<tr>
+<td>Chamber law</td>
+<td>Pc = 1 + 24 m/m₀ bar, lag 1.5 ms (L* 1.1 m, c* 1750 m/s)</td>
+<td>fuel tracking the LOX valve, constant c*</td>
+</tr>
+<tr>
+<td>Model margin</td>
+<td>10 % under the limit</td>
+<td>from the validation campaign (section 2)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="app-b">Appendix B · Interactive playbacks</h2>
+<p>Each playback shows the line coloured by pressure, void or flow, the 54 bar limit, the 49 bar target, the vapor pressure, traces at chosen points and the commanded valve angle, with a time slider. Each opens in a pop-up, or in a new tab from the pop-up.</p>
+<div class="scroll tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Run</th>
+<th>Playback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Safe shutdown: tuned, 30 ms, 46.6 bar</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b1_closure_safe.html" data-tag="Case study 1 · playback B1" data-title="Safe shutdown: tuned, 30 ms, 46.6 bar">Open</button></td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Shutdown at the limit: tuned, 17.6 ms, 54.3 bar</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b2_closure_at_limit.html" data-tag="Case study 1 · playback B2" data-title="Shutdown at the limit: tuned, 17.6 ms, 54.3 bar">Open</button></td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Shutdown over the limit: tuned, 10 ms, column separation</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b3_closure_over_limit.html" data-tag="Case study 1 · playback B3" data-title="Shutdown over the limit: tuned, 10 ms, column separation">Open</button></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Proportional throttle to 25 % and back</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b4_throttle_25pct.html" data-tag="Case study 1 · playback B4" data-title="Proportional throttle to 25 % and back">Open</button></td>
+</tr>
+<tr>
+<td>B5</td>
+<td>On/off pulsing, 5 Hz, 50 %</td>
+<td><button type="button" class="pbb" data-src="demos/case-study/b5_pulse_onoff_5hz_50pct.html" data-tag="Case study 1 · playback B5" data-title="On/off pulsing, 5 Hz, 50 %">Open</button></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="app-c">Appendix C · Model and reproduction</h2>
+<p><strong>Model.</strong> loxsim: 1D two-fluid feed-line model (separate mass, momentum and energy balances for liquid and gas) with CoolProp LOX properties, interfacial closures for the bubbly and vapor-cavity regimes, nucleation and free gas, Vardy–Brown unsteady friction and wall elasticity in the wave speed. The valve is given as Cv and F_L against rotation, converted to a loss coefficient K = 890.4 d⁴ / Cv², and chokes at its seat. The model has been through twelve validations against published measurements, exact solutions and conservation laws (9 pass, 1 partial, 2 fail, each documented with its reason); the margin in section 2 is taken from them.</p>
+<p><strong>Settings.</strong> 5 cm cells, Courant 1, θ-scheme 0.6, cavitation regimes on, free gas 1e-6, Vardy–Brown friction. Grid and free-gas checks on the recommended closure.</p>
+<p><strong>Reproduction.</strong> Every number comes from the study scripts (Part 1, a few hours on 4 cores; Part 2, about 20 minutes), and every figure redraws from saved data in seconds. Each part keeps its numbers, figures, playbacks and commands in a structured record. Every figure passes an automatic overlap check, and so does every playback page and this report.</p>
+<h2 id="refs">References</h2>
+<ul>
+<li>ECSS-E-ST-32-02C, <em>Space engineering: Structural design and verification of pressurized hardware</em>, European Cooperation for Space Standardization.</li>
+<li>Streeter, V. L. (1963), "Valve stroking to control water hammer", <em>Journal of the Hydraulics Division</em> 89(2), 39–66, doi:10.1061/JYCEAJ.0000862.</li>
+<li>Wylie, E. B., Streeter, V. L. (1993), <em>Fluid Transients in Systems</em>, Prentice Hall.</li>
+<li>Bray International, Technical Bulletin TB-1006 (2024-08-08), Cv and F_L of round-port full-port ball valves.</li>
+<li>Sutton, G. P., Biblarz, O., <em>Rocket Propulsion Elements</em>: characteristic length L* and chamber residence time.</li>
+</ul>
+<div class="cta"><a class="btn pri" href="index.html#loxsim">Back to the loxsim summary</a></div>
+</article></div></section>
+</main>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Rany Kabour</span><span>Hosted on GitHub Pages</span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="tag" id="dtag"></p><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></dialog>
+<dialog id="pbDlg" class="pbd" aria-labelledby="pbT">
+  <div class="dh"><div><p class="tag" id="pbTag"></p><h3 id="pbT"></h3></div><div class="pbx"><a class="btn" id="pbNew" href="#" target="_blank" rel="noopener">Open in a new tab</a><button class="x" id="pbX" aria-label="Close playback">×</button></div></div>
+  <div class="pbw"><p class="note" id="pbLoad">Loading the playback (2 to 3 MB)…</p><iframe id="pbF" title="Interactive playback of the simulated run"></iframe></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
